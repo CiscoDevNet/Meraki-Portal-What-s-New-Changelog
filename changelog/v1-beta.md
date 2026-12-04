@@ -1,10 +1,741 @@
 
 ---
 
-## v1.76.0-beta.0
+## v1.77.0-beta.0
 
 
 - [Added](#added)
+  * [\[ organizations \]](#-organizations-)
+    + [networks](#networks)
+      - [Queue a network import with device overrides in this organization](#queue-a-network-import-with-device-overrides-in-this-organization)
+      - [List configuration source options for creating networks in bulk](#list-configuration-source-options-for-creating-networks-in-bulk)
+      - [List network import statuses for the organization, ordered newest first by import ID](#list-network-import-statuses-for-the-organization-ordered-newest-first-by-import-id)
+- [Changed](#changed)
+  * [\[ organizations \]](#-organizations--1)
+    + [assistant](#assistant)
+    + [assurance](#assurance)
+      - [Summarizes wired connection successes and failures by network.](#summarizes-wired-connection-successes-and-failures-by-network)
+      - [Summarizes wired connection successes and failures by client.](#summarizes-wired-connection-successes-and-failures-by-client)
+      - [Summarizes wired connection successes and failures by client OS.](#summarizes-wired-connection-successes-and-failures-by-client-os)
+      - [Summarizes wired connection successes and failures by client type.](#summarizes-wired-connection-successes-and-failures-by-client-type)
+      - [Summarizes wired connection successes and failures by device.](#summarizes-wired-connection-successes-and-failures-by-device)
+      - [Summarizes wired connection successes and failures by server.](#summarizes-wired-connection-successes-and-failures-by-server)
+      - [Summarizes wired connection successes and failures by VLAN.](#summarizes-wired-connection-successes-and-failures-by-vlan)
+      - [Summarizes wireless coverage successes and failures by network.](#summarizes-wireless-coverage-successes-and-failures-by-network)
+      - [Summarizes wireless coverage successes and failures by band.](#summarizes-wireless-coverage-successes-and-failures-by-band)
+      - [Summarizes wireless coverage successes and failures by client.](#summarizes-wireless-coverage-successes-and-failures-by-client)
+      - [Summarizes wireless coverage successes and failures by client OS.](#summarizes-wireless-coverage-successes-and-failures-by-client-os)
+      - [Summarizes wireless coverage successes and failures by client type.](#summarizes-wireless-coverage-successes-and-failures-by-client-type)
+      - [Summarizes wireless coverage successes and failures by device.](#summarizes-wireless-coverage-successes-and-failures-by-device)
+      - [Summarizes wireless coverage successes and failures by SSID.](#summarizes-wireless-coverage-successes-and-failures-by-ssid)
+    + [devices](#devices)
+      - [Fetch the CLI profile network assignments in the organization](#fetch-the-cli-profile-network-assignments-in-the-organization)
+      - [Assign networks to CLI profiles in an organization in batch.](#assign-networks-to-cli-profiles-in-an-organization-in-batch)
+      - [Unassign networks from CLI profiles in an organization in batch.](#unassign-networks-from-cli-profiles-in-an-organization-in-batch)
+      - [List CLI profile overviews for an organization](#list-cli-profile-overviews-for-an-organization)
+      - [Returns details about software updates for networks within an organization.](#returns-details-about-software-updates-for-networks-within-an-organization)
+      - [Provide changelogs for specified versions or, if unspecified, for all versions in the organization, including reference to the last and next versions.](#provide-changelogs-for-specified-versions-or-if-unspecified-for-all-versions-in-the-organization-including-reference-to-the-last-and-next-versions)
+    + [switch](#switch)
+      - [Create a device-scoped software update batch for up to 50 selected Cloud Monitoring for Catalyst switches](#create-a-device-scoped-software-update-batch-for-up-to-50-selected-cloud-monitoring-for-catalyst-switches)
+      - [List software update statuses for Cloud Monitoring for Catalyst switches in one paginated device table](#list-software-update-statuses-for-cloud-monitoring-for-catalyst-switches-in-one-paginated-device-table)
+  * [\[ wireless \]](#-wireless-)
+    + [airMarshal](#airmarshal)
+      - [List Air Marshal scan results from a network](#list-air-marshal-scan-results-from-a-network)
+    + [ssids](#ssids)
+      - [List the MR SSIDs in a network](#list-the-mr-ssids-in-a-network)
+      - [Return a single MR SSID](#return-a-single-mr-ssid)
+      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid)
+ 
+Version **v1.76.0-beta.3** _to_ **v1.77.0-beta.0**
+
+* * *
+
+**Summary of Changes**
+
+**3 - New**
+
+**38 - Updated**
+
+**853 - Total Endpoints**
+
+**580 - Total Paths**
+
+* * *
+
+* * *
+
+Added
+=====
+
+\[ organizations \]
+--------------
+
+### networks
+
+[Docs](https://developer.cisco.com/meraki/api-v1/create-organization-network-import/)
+
+#### Queue a network import with device overrides in this organization
+
+Operation ID: `createOrganizationNetworkImport`
+
+PATH _`/organizations/{organizationId}/networks/imports`_
+
+> \- Path added  
+>   
+> \- New endpoint
+> 
+> **POST** `/organizations/{organizationId}/networks/imports`  
+> 
+> * * *
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-network-import-sources/)
+
+#### List configuration source options for creating networks in bulk
+
+Operation ID: `getOrganizationNetworkImportSources`
+
+PATH _`/organizations/{organizationId}/networks/imports/sources`_
+
+> \- Path added  
+>   
+> \- New endpoint
+> 
+> **GET** `/organizations/{organizationId}/networks/imports/sources`  
+> 
+> * * *
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/list-organization-network-import-statuses/)
+
+#### List network import statuses for the organization, ordered newest first by import ID
+
+Operation ID: `listOrganizationNetworkImportStatuses`
+
+PATH _`/organizations/{organizationId}/networks/imports/statuses`_
+
+> \- Path added  
+>   
+> \- New endpoint
+> 
+> **GET** `/organizations/{organizationId}/networks/imports/statuses`  
+> 
+> * * *
+
+* * *
+
+Changed
+=======
+
+\[ organizations \]
+------------
+
+### assistant
+
+GET _`/organizations/{organizationId}/assistant/chat/threads`_
+
+> \- API path removed without deprecation
+
+* * *
+
+POST _`/organizations/{organizationId}/assistant/chat/threads`_
+
+> \- API path removed without deprecation
+
+* * *
+
+DELETE _`/organizations/{organizationId}/assistant/chat/threads/{threadId}`_
+
+> \- API path removed without deprecation
+
+* * *
+
+GET _`/organizations/{organizationId}/assistant/chat/threads/{threadId}`_
+
+> \- API path removed without deprecation
+
+* * *
+
+PUT _`/organizations/{organizationId}/assistant/chat/threads/{threadId}`_
+
+> \- API path removed without deprecation
+
+* * *
+
+GET _`/organizations/{organizationId}/assistant/chat/threads/{threadId}/messages`_
+
+> \- API path removed without deprecation
+
+* * *
+
+POST _`/organizations/{organizationId}/assistant/chat/threads/{threadId}/messages`_
+
+> \- API path removed without deprecation
+
+* * *
+
+GET _`/organizations/{organizationId}/assistant/chat/threads/{threadId}/messages/{messageId}`_
+
+> \- API path removed without deprecation
+
+* * *
+
+GET _`/organizations/{organizationId}/assistant/chat/threads/{threadId}/messages/{messageId}/artifacts`_
+
+> \- API path removed without deprecation
+
+* * *
+
+GET _`/organizations/{organizationId}/assistant/chat/threads/{threadId}/messages/{messageId}/artifacts/{artifactId}`_
+
+> \- API path removed without deprecation
+
+* * *
+
+GET _`/organizations/{organizationId}/assistant/chat/threads/{threadId}/messages/{messageId}/feedback`_
+
+> \- API path removed without deprecation
+
+* * *
+
+POST _`/organizations/{organizationId}/assistant/chat/threads/{threadId}/messages/{messageId}/feedback`_
+
+> \- API path removed without deprecation
+
+* * *
+
+### assurance
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-assurance-wired-experience-successful-connections-by-network/)
+
+#### Summarizes wired connection successes and failures by network.
+
+Operation ID: `getOrganizationAssuranceWiredExperienceSuccessfulConnectionsByNetwork`
+
+GET _`/organizations/{organizationId}/assurance/wired/experience/successfulConnections/byNetwork`_
+
+> \- for the `query` request parameter `networkIds`, the maxItems was set to `100`
+
+> \- the `items/items` response property's maxItems was increased from `100` to `10000` for the response status `200`
+
+> \- the `items/items/items/byContributor` response property's maxItems was set to `5` for the response status `200`
+
+> \- the `items/items/items/byContributor/items/bySubContributor` response property's maxItems was set to `10` for the response status `200`
+
+> \- the `items/items/items/byContributor/items/bySubContributor/items/byReason` response property's maxItems was set to `100` for the response status `200`
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-assurance-wired-experience-successful-connections-by-network-by-client/)
+
+#### Summarizes wired connection successes and failures by client.
+
+Operation ID: `getOrganizationAssuranceWiredExperienceSuccessfulConnectionsByNetworkByClient`
+
+GET _`/organizations/{organizationId}/assurance/wired/experience/successfulConnections/byNetwork/byClient`_
+
+> \- for the `query` request parameter `networkIds`, the maxItems was set to `100`
+
+> \- added the new optional `query` request parameter `endingBefore`
+
+> \- added the new optional `query` request parameter `perPage`
+
+> \- added the new optional `query` request parameter `startingAfter`
+
+> \- the response header `Link` was added for the status `200`
+
+> \- the `items/items/items/byContributor` response property's maxItems was set to `5` for the response status `200`
+
+> \- the `items/items/items/byContributor/items/bySubContributor` response property's maxItems was set to `10` for the response status `200`
+
+> \- the `items/items/items/byContributor/items/bySubContributor/items/byReason` response property's maxItems was set to `100` for the response status `200`
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-assurance-wired-experience-successful-connections-by-network-by-client-os/)
+
+#### Summarizes wired connection successes and failures by client OS.
+
+Operation ID: `getOrganizationAssuranceWiredExperienceSuccessfulConnectionsByNetworkByClientOs`
+
+GET _`/organizations/{organizationId}/assurance/wired/experience/successfulConnections/byNetwork/byClientOs`_
+
+> \- for the `query` request parameter `networkIds`, the maxItems was set to `100`
+
+> \- the `items/items` response property's maxItems was increased from `100` to `10000` for the response status `200`
+
+> \- added the new optional `query` request parameter `endingBefore`
+
+> \- added the new optional `query` request parameter `perPage`
+
+> \- added the new optional `query` request parameter `startingAfter`
+
+> \- the response header `Link` was added for the status `200`
+
+> \- the `items/items/items/byContributor` response property's maxItems was set to `5` for the response status `200`
+
+> \- the `items/items/items/byContributor/items/bySubContributor` response property's maxItems was set to `10` for the response status `200`
+
+> \- the `items/items/items/byContributor/items/bySubContributor/items/byReason` response property's maxItems was set to `100` for the response status `200`
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-assurance-wired-experience-successful-connections-by-network-by-client-type/)
+
+#### Summarizes wired connection successes and failures by client type.
+
+Operation ID: `getOrganizationAssuranceWiredExperienceSuccessfulConnectionsByNetworkByClientType`
+
+GET _`/organizations/{organizationId}/assurance/wired/experience/successfulConnections/byNetwork/byClientType`_
+
+> \- for the `query` request parameter `networkIds`, the maxItems was set to `100`
+
+> \- the `items/items` response property's maxItems was increased from `100` to `10000` for the response status `200`
+
+> \- the `items/items/items/byContributor` response property's maxItems was set to `5` for the response status `200`
+
+> \- the `items/items/items/byContributor/items/bySubContributor` response property's maxItems was set to `10` for the response status `200`
+
+> \- the `items/items/items/byContributor/items/bySubContributor/items/byReason` response property's maxItems was set to `100` for the response status `200`
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-assurance-wired-experience-successful-connections-by-network-by-device/)
+
+#### Summarizes wired connection successes and failures by device.
+
+Operation ID: `getOrganizationAssuranceWiredExperienceSuccessfulConnectionsByNetworkByDevice`
+
+GET _`/organizations/{organizationId}/assurance/wired/experience/successfulConnections/byNetwork/byDevice`_
+
+> \- for the `query` request parameter `networkIds`, the maxItems was set to `100`
+
+> \- the `items/items` response property's maxItems was increased from `100` to `10000` for the response status `200`
+
+> \- the `items/items/items/byContributor` response property's maxItems was set to `5` for the response status `200`
+
+> \- the `items/items/items/byContributor/items/bySubContributor` response property's maxItems was set to `10` for the response status `200`
+
+> \- the `items/items/items/byContributor/items/bySubContributor/items/byReason` response property's maxItems was set to `100` for the response status `200`
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-assurance-wired-experience-successful-connections-by-network-by-server/)
+
+#### Summarizes wired connection successes and failures by server.
+
+Operation ID: `getOrganizationAssuranceWiredExperienceSuccessfulConnectionsByNetworkByServer`
+
+GET _`/organizations/{organizationId}/assurance/wired/experience/successfulConnections/byNetwork/byServer`_
+
+> \- for the `query` request parameter `networkIds`, the maxItems was set to `100`
+
+> \- the `items/items` response property's maxItems was increased from `100` to `10000` for the response status `200`
+
+> \- added the new optional `query` request parameter `endingBefore`
+
+> \- added the new optional `query` request parameter `perPage`
+
+> \- added the new optional `query` request parameter `startingAfter`
+
+> \- the response header `Link` was added for the status `200`
+
+> \- the `items/items/items/byContributor` response property's maxItems was set to `5` for the response status `200`
+
+> \- the `items/items/items/byContributor/items/bySubContributor` response property's maxItems was set to `10` for the response status `200`
+
+> \- the `items/items/items/byContributor/items/bySubContributor/items/byReason` response property's maxItems was set to `100` for the response status `200`
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-assurance-wired-experience-successful-connections-by-network-by-vlan/)
+
+#### Summarizes wired connection successes and failures by VLAN.
+
+Operation ID: `getOrganizationAssuranceWiredExperienceSuccessfulConnectionsByNetworkByVlan`
+
+GET _`/organizations/{organizationId}/assurance/wired/experience/successfulConnections/byNetwork/byVlan`_
+
+> \- for the `query` request parameter `networkIds`, the maxItems was set to `100`
+
+> \- the `items/items` response property's maxItems was increased from `100` to `10000` for the response status `200`
+
+> \- added the new optional `query` request parameter `endingBefore`
+
+> \- added the new optional `query` request parameter `perPage`
+
+> \- added the new optional `query` request parameter `startingAfter`
+
+> \- the response header `Link` was added for the status `200`
+
+> \- the `items/items/items/byContributor` response property's maxItems was set to `5` for the response status `200`
+
+> \- the `items/items/items/byContributor/items/bySubContributor` response property's maxItems was set to `10` for the response status `200`
+
+> \- the `items/items/items/byContributor/items/bySubContributor/items/byReason` response property's maxItems was set to `100` for the response status `200`
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-assurance-wireless-experience-coverage-by-network/)
+
+#### Summarizes wireless coverage successes and failures by network.
+
+Operation ID: `getOrganizationAssuranceWirelessExperienceCoverageByNetwork`
+
+GET _`/organizations/{organizationId}/assurance/wireless/experience/coverage/byNetwork`_
+
+> \- added the optional property `items/items/failureContribution` to the response with the `200` status
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-assurance-wireless-experience-coverage-by-network-by-band/)
+
+#### Summarizes wireless coverage successes and failures by band.
+
+Operation ID: `getOrganizationAssuranceWirelessExperienceCoverageByNetworkByBand`
+
+GET _`/organizations/{organizationId}/assurance/wireless/experience/coverage/byNetwork/byBand`_
+
+> \- added the optional property `items/items/failureContribution` to the response with the `200` status
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-assurance-wireless-experience-coverage-by-network-by-client/)
+
+#### Summarizes wireless coverage successes and failures by client.
+
+Operation ID: `getOrganizationAssuranceWirelessExperienceCoverageByNetworkByClient`
+
+GET _`/organizations/{organizationId}/assurance/wireless/experience/coverage/byNetwork/byClient`_
+
+> \- added the optional property `items/items/failureContribution` to the response with the `200` status
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-assurance-wireless-experience-coverage-by-network-by-client-os/)
+
+#### Summarizes wireless coverage successes and failures by client OS.
+
+Operation ID: `getOrganizationAssuranceWirelessExperienceCoverageByNetworkByClientOs`
+
+GET _`/organizations/{organizationId}/assurance/wireless/experience/coverage/byNetwork/byClientOs`_
+
+> \- added the optional property `items/items/failureContribution` to the response with the `200` status
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-assurance-wireless-experience-coverage-by-network-by-client-type/)
+
+#### Summarizes wireless coverage successes and failures by client type.
+
+Operation ID: `getOrganizationAssuranceWirelessExperienceCoverageByNetworkByClientType`
+
+GET _`/organizations/{organizationId}/assurance/wireless/experience/coverage/byNetwork/byClientType`_
+
+> \- added the optional property `items/items/failureContribution` to the response with the `200` status
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-assurance-wireless-experience-coverage-by-network-by-device/)
+
+#### Summarizes wireless coverage successes and failures by device.
+
+Operation ID: `getOrganizationAssuranceWirelessExperienceCoverageByNetworkByDevice`
+
+GET _`/organizations/{organizationId}/assurance/wireless/experience/coverage/byNetwork/byDevice`_
+
+> \- added the optional property `items/items/failureContribution` to the response with the `200` status
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-assurance-wireless-experience-coverage-by-network-by-ssid/)
+
+#### Summarizes wireless coverage successes and failures by SSID.
+
+Operation ID: `getOrganizationAssuranceWirelessExperienceCoverageByNetworkBySsid`
+
+GET _`/organizations/{organizationId}/assurance/wireless/experience/coverage/byNetwork/bySsid`_
+
+> \- added the optional property `items/items/failureContribution` to the response with the `200` status
+
+* * *
+
+### devices
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-devices-cli-profiles-networks-assignments/)
+
+#### Fetch the CLI profile network assignments in the organization
+
+Operation ID: `getOrganizationDevicesCliProfilesNetworksAssignments`
+
+GET _`/organizations/{organizationId}/devices/cli/profiles/networks/assignments`_
+
+> \- added the optional property `items/items/status` to the response with the `200` status
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/create-organization-devices-cli-profiles-networks-assignments-batch-create/)
+
+#### Assign networks to CLI profiles in an organization in batch.
+
+Operation ID: `createOrganizationDevicesCliProfilesNetworksAssignmentsBatchCreate`
+
+POST _`/organizations/{organizationId}/devices/cli/profiles/networks/assignments/batchCreate`_
+
+> \- added the optional property `items/items/status` to the response with the `201` status
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/create-organization-devices-cli-profiles-networks-assignments-bulk-delete/)
+
+#### Unassign networks from CLI profiles in an organization in batch.
+
+Operation ID: `createOrganizationDevicesCliProfilesNetworksAssignmentsBulkDelete`
+
+POST _`/organizations/{organizationId}/devices/cli/profiles/networks/assignments/bulkDelete`_
+
+> \- added the new optional request property `force`
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-devices-cli-profiles-overviews/)
+
+#### List CLI profile overviews for an organization
+
+Operation ID: `getOrganizationDevicesCliProfilesOverviews`
+
+GET _`/organizations/{organizationId}/devices/cli/profiles/overviews`_
+
+> \- added the optional property `items/items/statusMessage` to the response with the `200` status
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-devices-software-updates-overviews-by-network/)
+
+#### Returns details about software updates for networks within an organization.
+
+Operation ID: `getOrganizationDevicesSoftwareUpdatesOverviewsByNetwork`
+
+GET _`/organizations/{organizationId}/devices/software/updates/overviews/byNetwork`_
+
+> \- the response property `items/items/productTypes/items/currentVersion/expiresAt` became nullable for the status `200`
+
+> \- the response property `items/items/productTypes/items/lastUpdate/fromVersion/expiresAt` became nullable for the status `200`
+
+> \- the response property `items/items/productTypes/items/lastUpdate/toVersion/expiresAt` became nullable for the status `200`
+
+> \- the response property `items/items/productTypes/items/nextUpdate/fromVersion/expiresAt` became nullable for the status `200`
+
+> \- the response property `items/items/productTypes/items/nextUpdate/toVersion/expiresAt` became nullable for the status `200`
+
+> \- removed the required property `items/items/productTypes/items/lastUpdate/scheduler/details` from the response with the `200` status
+
+> \- removed the required property `items/items/productTypes/items/lastUpdate/scheduler/type` from the response with the `200` status
+
+> \- removed the required property `items/items/productTypes/items/lastUpdate/time` from the response with the `200` status
+
+> \- removed the required property `items/items/productTypes/items/nextUpdate/scheduler/details` from the response with the `200` status
+
+> \- removed the required property `items/items/productTypes/items/nextUpdate/scheduler/type` from the response with the `200` status
+
+> \- removed the required property `items/items/productTypes/items/nextUpdate/time` from the response with the `200` status
+
+> \- the `items/items/productTypes/items/currentVersion/releaseType` response property for the response status `200` was restricted to a list of enum values
+
+> \- the `items/items/productTypes/items/currentVersion/status` response property for the response status `200` was restricted to a list of enum values
+
+> \- the `items/items/productTypes/items/lastUpdate/fromVersion/releaseType` response property for the response status `200` was restricted to a list of enum values
+
+> \- the `items/items/productTypes/items/lastUpdate/status` response property for the response status `200` was restricted to a list of enum values
+
+> \- the `items/items/productTypes/items/lastUpdate/toVersion/releaseType` response property for the response status `200` was restricted to a list of enum values
+
+> \- the `items/items/productTypes/items/nextUpdate/fromVersion/releaseType` response property for the response status `200` was restricted to a list of enum values
+
+> \- the `items/items/productTypes/items/nextUpdate/status` response property for the response status `200` was restricted to a list of enum values
+
+> \- the `items/items/productTypes/items/nextUpdate/toVersion/releaseType` response property for the response status `200` was restricted to a list of enum values
+
+> \- the response property `items` became required for the status `200`
+
+> \- the response property `items/items/productTypes` became required for the status `200`
+
+> \- the response property `items/items/productTypes/items/currentVersion/expiresAt` became required for the status `200`
+
+> \- the response property `items/items/productTypes/items/lastUpdate/fromVersion/expiresAt` became required for the status `200`
+
+> \- the response property `items/items/productTypes/items/lastUpdate/toVersion/expiresAt` became required for the status `200`
+
+> \- the response property `items/items/productTypes/items/nextUpdate/fromVersion/expiresAt` became required for the status `200`
+
+> \- the response property `items/items/productTypes/items/nextUpdate/toVersion/expiresAt` became required for the status `200`
+
+> \- the response property `meta` became required for the status `200`
+
+> \- the response property `meta/counts` became required for the status `200`
+
+> \- the response property `meta/counts/items` became required for the status `200`
+
+> \- the response property `meta/counts/items/remaining` became required for the status `200`
+
+> \- the response property `meta/counts/items/total` became required for the status `200`
+
+> \- the `items/items/productTypes/items/currentVersion/expiresAt` response's property `format` was narrowed from `none` to `date-time` for status `200`
+
+> \- the `items/items/productTypes/items/currentVersion/releasedAt` response's property `format` was narrowed from `none` to `date-time` for status `200`
+
+> \- the `items/items/productTypes/items/lastUpdate/fromVersion/expiresAt` response's property `format` was narrowed from `none` to `date-time` for status `200`
+
+> \- the `items/items/productTypes/items/lastUpdate/fromVersion/releasedAt` response's property `format` was narrowed from `none` to `date-time` for status `200`
+
+> \- the `items/items/productTypes/items/lastUpdate/toVersion/expiresAt` response's property `format` was narrowed from `none` to `date-time` for status `200`
+
+> \- the `items/items/productTypes/items/lastUpdate/toVersion/releasedAt` response's property `format` was narrowed from `none` to `date-time` for status `200`
+
+> \- the `items/items/productTypes/items/nextUpdate/fromVersion/expiresAt` response's property `format` was narrowed from `none` to `date-time` for status `200`
+
+> \- the `items/items/productTypes/items/nextUpdate/fromVersion/releasedAt` response's property `format` was narrowed from `none` to `date-time` for status `200`
+
+> \- the `items/items/productTypes/items/nextUpdate/toVersion/expiresAt` response's property `format` was narrowed from `none` to `date-time` for status `200`
+
+> \- the `items/items/productTypes/items/nextUpdate/toVersion/releasedAt` response's property `format` was narrowed from `none` to `date-time` for status `200`
+
+> \- added the required property `items/items/productTypes/items/lastUpdate/completedAt` to the response with the `200` status
+
+> \- added the required property `items/items/productTypes/items/lastUpdate/scheduledFor` to the response with the `200` status
+
+> \- added the required property `items/items/productTypes/items/lastUpdate/scheduler/user` to the response with the `200` status
+
+> \- added the required property `items/items/productTypes/items/nextUpdate/completedAt` to the response with the `200` status
+
+> \- added the required property `items/items/productTypes/items/nextUpdate/scheduledFor` to the response with the `200` status
+
+> \- added the required property `items/items/productTypes/items/nextUpdate/scheduler/user` to the response with the `200` status
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-devices-software-versions-changelogs/)
+
+#### Provide changelogs for specified versions or, if unspecified, for all versions in the organization, including reference to the last and next versions.
+
+Operation ID: `getOrganizationDevicesSoftwareVersionsChangelogs`
+
+GET _`/organizations/{organizationId}/devices/software/versions/changelogs`_
+
+> \- the response property `items/items/lastVersion/expiresAt` became nullable for the status `200`
+
+> \- the response property `items/items/nextVersion/expiresAt` became nullable for the status `200`
+
+> \- the `items/items/lastVersion/releaseType` response property for the response status `200` was restricted to a list of enum values
+
+> \- the `items/items/nextVersion/releaseType` response property for the response status `200` was restricted to a list of enum values
+
+> \- the response property `items/items/lastVersion/expiresAt` became required for the status `200`
+
+> \- the response property `items/items/nextVersion/expiresAt` became required for the status `200`
+
+> \- the `items/items/lastVersion/expiresAt` response's property `format` was narrowed from `none` to `date-time` for status `200`
+
+> \- the `items/items/lastVersion/releasedAt` response's property `format` was narrowed from `none` to `date-time` for status `200`
+
+> \- the `items/items/nextVersion/expiresAt` response's property `format` was narrowed from `none` to `date-time` for status `200`
+
+> \- the `items/items/nextVersion/releasedAt` response's property `format` was narrowed from `none` to `date-time` for status `200`
+
+* * *
+
+### switch
+
+[Docs](https://developer.cisco.com/meraki/api-v1/create-organization-switch-devices-software-update-batch/)
+
+#### Create a device-scoped software update batch for up to 50 selected Cloud Monitoring for Catalyst switches
+
+Operation ID: `createOrganizationSwitchDevicesSoftwareUpdateBatch`
+
+POST _`/organizations/{organizationId}/switch/devices/software/updates/batches`_
+
+> \- added the new optional request property `storage`
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-organization-switch-devices-software-update-statuses-by-device/)
+
+#### List software update statuses for Cloud Monitoring for Catalyst switches in one paginated device table
+
+Operation ID: `getOrganizationSwitchDevicesSoftwareUpdateStatusesByDevice`
+
+GET _`/organizations/{organizationId}/switch/devices/software/updates/statuses/byDevice`_
+
+> \- added the required property `items/items/device/xfsuSupported` to the response with the `200` status
+
+> \- the API version changed from `1.76.0-beta.3` to `1.77.0-beta.0`
+
+* * *
+
+\[ wireless \]
+------------
+
+### airMarshal
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-network-wireless-air-marshal/)
+
+#### List Air Marshal scan results from a network
+
+Operation ID: `getNetworkWirelessAirMarshal`
+
+GET _`/networks/{networkId}/wireless/airMarshal`_
+
+> \- the response header `X-Meraki-Results-Incomplete` was added for the status `200`
+
+* * *
+
+### ssids
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-network-wireless-ssids/)
+
+#### List the MR SSIDs in a network
+
+Operation ID: `getNetworkWirelessSsids`
+
+GET _`/networks/{networkId}/wireless/ssids`_
+
+> \- added the new `wpa-eap` enum value to the `items/encryptionMode` response property for the response status `200`
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/get-network-wireless-ssid/)
+
+#### Return a single MR SSID
+
+Operation ID: `getNetworkWirelessSsid`
+
+GET _`/networks/{networkId}/wireless/ssids/{number}`_
+
+> \- added the new `wpa-eap` enum value to the `encryptionMode` response property for the response status `200`
+
+* * *
+
+[Docs](https://developer.cisco.com/meraki/api-v1/update-network-wireless-ssid/)
+
+#### Update the attributes of an MR SSID
+
+Operation ID: `updateNetworkWirelessSsid`
+
+PUT _`/networks/{networkId}/wireless/ssids/{number}`_
+
+> \- added the new `wpa-eap` enum value to the `encryptionMode` response property for the response status `200`
+
+* * *
+
+
+---
+
+## v1.76.0-beta.0
+
+
+- [Added](#added-1)
   * [\[ organizations \]](#-organizations-)
     + [mcf](#mcf)
       - [Removes the associated Multicloud Fabric organization from active use while retaining its configuration and related resource records](#removes-the-associated-multicloud-fabric-organization-from-active-use-while-retaining-its-configuration-and-related-resource-records)
@@ -24,9 +755,9 @@ same term-date and ordering rules as the subscription list](#returns-the-request
       - [Return a batch overview: lifecycle status and per-status counts.](#return-a-batch-overview-lifecycle-status-and-per-status-counts)
       - [Cancel scheduled reboots in a batch](#cancel-scheduled-reboots-in-a-batch)
       - [List per-device reboot statuses across the organization's wireless networks, newest first.](#list-per-device-reboot-statuses-across-the-organizations-wireless-networks-newest-first)
-- [Changed](#changed)
+- [Changed](#changed-1)
   * [\[ administered \]](#-administered-)
-    + [assistant](#assistant)
+    + [assistant](#assistant-1)
       - [Create a new chat message in an existing user-wide thread.](#create-a-new-chat-message-in-an-existing-user-wide-thread)
   * [\[ appliance \]](#-appliance-)
     + [alternateManagementInterface](#alternatemanagementinterface)
@@ -41,7 +772,7 @@ same term-date and ordering rules as the subscription list](#returns-the-request
       - [Set the supported intrusion settings for an MX network](#set-the-supported-intrusion-settings-for-an-mx-network)
     + [singleLan](#singlelan)
       - [Update single LAN configuration](#update-single-lan-configuration)
-    + [ssids](#ssids)
+    + [ssids](#ssids-1)
       - [Update the attributes of an MX SSID](#update-the-attributes-of-an-mx-ssid)
     + [trafficShaping](#trafficshaping)
       - [Update the traffic shaping settings for an MX network](#update-the-traffic-shaping-settings-for-an-mx-network)
@@ -78,7 +809,7 @@ same term-date and ordering rules as the subscription list](#returns-the-request
       - [Return an routing table live tool job.](#return-an-routing-table-live-tool-job)
     + [sensor](#sensor)
       - [Assign one or more sensor roles to a given sensor or camera device.](#assign-one-or-more-sensor-roles-to-a-given-sensor-or-camera-device)
-    + [switch](#switch)
+    + [switch](#switch-1)
       - [Create a layer 3 interface for a switch](#create-a-layer-3-interface-for-a-switch)
       - [Update a layer 3 interface for a switch](#update-a-layer-3-interface-for-a-switch)
     + [wireless](#wireless-1)
@@ -107,9 +838,9 @@ same term-date and ordering rules as the subscription list](#returns-the-request
       - [Create a rule override for an intrusion policy.](#create-a-rule-override-for-an-intrusion-policy)
       - [Update a rule override for an intrusion policy.](#update-a-rule-override-for-an-intrusion-policy)
       - [Return source-to-hub VRF mappings for site-to-site VPN within an organization.](#return-source-to-hub-vrf-mappings-for-site-to-site-vpn-within-an-organization)
-    + [assistant](#assistant-1)
+    + [assistant](#assistant-2)
       - [Create a new chat message in an existing thread.](#create-a-new-chat-message-in-an-existing-thread)
-    + [assurance](#assurance)
+    + [assurance](#assurance-1)
       - [Create an alert profile](#create-an-alert-profile)
       - [Update an alert profile](#update-an-alert-profile)
       - [Time-series of wired connection successes and failures by network.](#time-series-of-wired-connection-successes-and-failures-by-network)
@@ -144,7 +875,7 @@ same term-date and ordering rules as the subscription list](#returns-the-request
       - [Add a service provider account.](#add-a-service-provider-account)
     + [compute](#compute)
       - [Add Application Deployment agents for a list of hosts](#add-application-deployment-agents-for-a-list-of-hosts)
-    + [devices](#devices)
+    + [devices](#devices-1)
       - [Summarizes device reboots across an organization.](#summarizes-device-reboots-across-an-organization)
       - [List device certificates for the organization](#list-device-certificates-for-the-organization)
     + [iam](#iam)
@@ -169,7 +900,7 @@ top-level matches](#accepts-up-to-100-explicitly-identified-resources-or-selects
       - [Create a rule in an authorization policy set of an organization](#create-a-rule-in-an-authorization-policy-set-of-an-organization)
       - [Update an existing rule of an authorization policy set within an organization](#update-an-existing-rule-of-an-authorization-policy-set-within-an-organization)
       - [Get all known client groups for the organization](#get-all-known-client-groups-for-the-organization)
-    + [networks](#networks)
+    + [networks](#networks-1)
       - [Move networks from one organization to another](#move-networks-from-one-organization-to-another)
     + [policies](#policies)
       - [Create an Organization-Wide Policy Firewall Rule](#create-an-organization-wide-policy-firewall-rule)
@@ -188,8 +919,8 @@ top-level matches](#accepts-up-to-100-explicitly-identified-resources-or-selects
       - [Create a new Secure Access integration](#create-a-new-secure-access-integration)
       - [Create a provisioning pipeline that bulk updates multiple already attached Secure Access sites to one selected region.](#create-a-provisioning-pipeline-that-bulk-updates-multiple-already-attached-secure-access-sites-to-one-selected-region)
       - [Update the configuration for a site](#update-the-configuration-for-a-site)
-    + [switch](#switch-1)
-      - [Create a device-scoped software update batch for up to 50 selected Cloud Monitoring for Catalyst switches](#create-a-device-scoped-software-update-batch-for-up-to-50-selected-cloud-monitoring-for-catalyst-switches)
+    + [switch](#switch-2)
+      - [Create a device-scoped software update batch for up to 50 selected Cloud Monitoring for Catalyst switches](#create-a-device-scoped-software-update-batch-for-up-to-50-selected-cloud-monitoring-for-catalyst-switches-1)
       - [Cancel pending device-scoped software updates within one or more batches before execution begins](#cancel-pending-device-scoped-software-updates-within-one-or-more-batches-before-execution-begins)
       - [Create a port profile automation for an organization](#create-a-port-profile-automation-for-an-organization)
       - [Create Network and Smart Ports Profile association for a specific profile](#create-network-and-smart-ports-profile-association-for-a-specific-profile)
@@ -233,7 +964,7 @@ top-level matches](#accepts-up-to-100-explicitly-identified-resources-or-selects
     + [assignments](#assignments)
       - [Update the assigned VLAN Profile for devices in a network](#update-the-assigned-vlan-profile-for-devices-in-a-network)
   * [\[ wireless \]](#-wireless-)
-    + [airMarshal](#airmarshal)
+    + [airMarshal](#airmarshal-1)
       - [Creates a new rule](#creates-a-new-rule)
       - [Updates Air Marshal settings](#updates-air-marshal-settings)
     + [ethernet](#ethernet)
@@ -245,8 +976,8 @@ top-level matches](#accepts-up-to-100-explicitly-identified-resources-or-selects
       - [Creates new RF profile for this network](#creates-new-rf-profile-for-this-network)
       - [Return a RF profile](#return-a-rf-profile)
       - [Updates specified RF profile for this network](#updates-specified-rf-profile-for-this-network)
-    + [ssids](#ssids-1)
-      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid)
+    + [ssids](#ssids-2)
+      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-1)
       - [Update the client exclusion status configuration for a given SSID](#update-the-client-exclusion-status-configuration-for-a-given-ssid)
  
 Version **v1.75.1-beta.2** _to_ **v1.76.0-beta.0**
@@ -2928,14 +3659,14 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/policies/clientExclusion`_
 ## v1.75.1-beta.2
 
 
-- [Added](#added-1)
+- [Added](#added-2)
   * [\[ campusGateway \]](#-campusgateway-)
     + [mdns](#mdns)
       - [Create a network-scoped custom mDNS service definition.](#create-a-network-scoped-custom-mdns-service-definition)
       - [Delete a network-scoped custom mDNS service definition.](#delete-a-network-scoped-custom-mdns-service-definition)
       - [Update a network-scoped custom mDNS service definition.](#update-a-network-scoped-custom-mdns-service-definition)
   * [\[ organizations \]](#-organizations-)
-    + [assurance](#assurance-1)
+    + [assurance](#assurance-2)
       - [Summarize wireless connection counts by network](#summarize-wireless-connection-counts-by-network-1)
       - [Summarizes wireless connection successes and failures by band.](#summarizes-wireless-connection-successes-and-failures-by-band-2)
       - [Summarizes wireless connection successes and failures by client.](#summarizes-wireless-connection-successes-and-failures-by-client)
@@ -2957,28 +3688,28 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/policies/clientExclusion`_
       - [Replaces an organization-scoped intent's mutable fields](#replaces-an-organization-scoped-intents-mutable-fields)
     + [wireless](#wireless-3)
       - [List last-known external antenna detections by device and radio for outdoor CW9163E and CW9177E access points](#list-last-known-external-antenna-detections-by-device-and-radio-for-outdoor-cw9163e-and-cw9177e-access-points)
-- [Changed](#changed-1)
+- [Changed](#changed-2)
   * [\[ appliance \]](#-appliance-)
     + [vpn](#vpn-1)
       - [Return the site-to-site VPN settings of a network](#return-the-site-to-site-vpn-settings-of-a-network)
       - [Update the site-to-site VPN settings of a network](#update-the-site-to-site-vpn-settings-of-a-network)
   * [\[ campusGateway \]](#-campusgateway--1)
-    + [ssids](#ssids-2)
+    + [ssids](#ssids-3)
       - [List the currently configured mDNS settings for the SSID](#list-the-currently-configured-mdns-settings-for-the-ssid)
       - [Update the mDNS gateway settings and rules for a SSID and cluster](#update-the-mdns-gateway-settings-and-rules-for-a-ssid-and-cluster)
   * [\[ organizations \]](#-organizations--1)
     + [actionBatches](#actionbatches)
       - [Return the list of action batches in the organization](#return-the-list-of-action-batches-in-the-organization)
-    + [assurance](#assurance-2)
+    + [assurance](#assurance-3)
       - [Returns network server health in organization by server and by interval.](#returns-network-server-health-in-organization-by-server-and-by-interval)
-      - [Summarizes wired connection successes and failures by network.](#summarizes-wired-connection-successes-and-failures-by-network)
-      - [Summarizes wired connection successes and failures by client.](#summarizes-wired-connection-successes-and-failures-by-client)
-      - [Summarizes wired connection successes and failures by client OS.](#summarizes-wired-connection-successes-and-failures-by-client-os)
-      - [Summarizes wired connection successes and failures by client type.](#summarizes-wired-connection-successes-and-failures-by-client-type)
-      - [Summarizes wired connection successes and failures by device.](#summarizes-wired-connection-successes-and-failures-by-device)
+      - [Summarizes wired connection successes and failures by network.](#summarizes-wired-connection-successes-and-failures-by-network-1)
+      - [Summarizes wired connection successes and failures by client.](#summarizes-wired-connection-successes-and-failures-by-client-1)
+      - [Summarizes wired connection successes and failures by client OS.](#summarizes-wired-connection-successes-and-failures-by-client-os-1)
+      - [Summarizes wired connection successes and failures by client type.](#summarizes-wired-connection-successes-and-failures-by-client-type-1)
+      - [Summarizes wired connection successes and failures by device.](#summarizes-wired-connection-successes-and-failures-by-device-1)
       - [Time-series of wired connection successes and failures by network.](#time-series-of-wired-connection-successes-and-failures-by-network-1)
-      - [Summarizes wired connection successes and failures by server.](#summarizes-wired-connection-successes-and-failures-by-server)
-      - [Summarizes wired connection successes and failures by VLAN.](#summarizes-wired-connection-successes-and-failures-by-vlan)
+      - [Summarizes wired connection successes and failures by server.](#summarizes-wired-connection-successes-and-failures-by-server-1)
+      - [Summarizes wired connection successes and failures by VLAN.](#summarizes-wired-connection-successes-and-failures-by-vlan-1)
       - [Summarizes wireless post connection capacity successes and failures by network.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-network-3)
       - [Summarizes wireless post connection capacity successes and failures by band.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-band-1)
       - [Summarizes wireless post connection capacity successes and failures by network.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-network-4)
@@ -2986,13 +3717,13 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/policies/clientExclusion`_
       - [Summarizes wireless post connection capacity successes and failures by network.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-network-5)
       - [Summarizes wireless post connection capacity successes and failures by device.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-device-1)
       - [Summarizes wireless post connection capacity successes and failures by ssid.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-ssid-1)
-      - [Summarizes wireless coverage successes and failures by network.](#summarizes-wireless-coverage-successes-and-failures-by-network)
-      - [Summarizes wireless coverage successes and failures by band.](#summarizes-wireless-coverage-successes-and-failures-by-band)
-      - [Summarizes wireless coverage successes and failures by client.](#summarizes-wireless-coverage-successes-and-failures-by-client)
-      - [Summarizes wireless coverage successes and failures by client OS.](#summarizes-wireless-coverage-successes-and-failures-by-client-os)
-      - [Summarizes wireless coverage successes and failures by client type.](#summarizes-wireless-coverage-successes-and-failures-by-client-type)
-      - [Summarizes wireless coverage successes and failures by device.](#summarizes-wireless-coverage-successes-and-failures-by-device)
-      - [Summarizes wireless coverage successes and failures by SSID.](#summarizes-wireless-coverage-successes-and-failures-by-ssid)
+      - [Summarizes wireless coverage successes and failures by network.](#summarizes-wireless-coverage-successes-and-failures-by-network-1)
+      - [Summarizes wireless coverage successes and failures by band.](#summarizes-wireless-coverage-successes-and-failures-by-band-1)
+      - [Summarizes wireless coverage successes and failures by client.](#summarizes-wireless-coverage-successes-and-failures-by-client-1)
+      - [Summarizes wireless coverage successes and failures by client OS.](#summarizes-wireless-coverage-successes-and-failures-by-client-os-1)
+      - [Summarizes wireless coverage successes and failures by client type.](#summarizes-wireless-coverage-successes-and-failures-by-client-type-1)
+      - [Summarizes wireless coverage successes and failures by device.](#summarizes-wireless-coverage-successes-and-failures-by-device-1)
+      - [Summarizes wireless coverage successes and failures by SSID.](#summarizes-wireless-coverage-successes-and-failures-by-ssid-1)
       - [Summarizes wireless time to connect metrics by network.](#summarizes-wireless-time-to-connect-metrics-by-network-1)
       - [Summarizes wireless connection successes and failures by band.](#summarizes-wireless-connection-successes-and-failures-by-band-3)
       - [Summarizes wireless time to connect metrics by client.](#summarizes-wireless-time-to-connect-metrics-by-client)
@@ -3015,10 +3746,10 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/policies/clientExclusion`_
     + [bluetooth](#bluetooth)
       - [Return the Bluetooth settings for a network. <a href="https://documentation.meraki.com/MR/Bluetooth/Bluetooth_Low_Energy_(BLE)">Bluetooth settings</a> must be enabled on the network.](#return-the-bluetooth-settings-for-a-network-bluetooth-settings-must-be-enabled-on-the-network)
       - [Update the Bluetooth settings for a network](#update-the-bluetooth-settings-for-a-network)
-    + [ssids](#ssids-3)
-      - [List the MR SSIDs in a network](#list-the-mr-ssids-in-a-network)
-      - [Return a single MR SSID](#return-a-single-mr-ssid)
-      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-1)
+    + [ssids](#ssids-4)
+      - [List the MR SSIDs in a network](#list-the-mr-ssids-in-a-network-1)
+      - [Return a single MR SSID](#return-a-single-mr-ssid-1)
+      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-2)
  
 Version **v1.75.1-beta.1** _to_ **v1.75.1-beta.2**
 
@@ -4414,16 +5145,16 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
 ## v1.75.1-beta.1
 
 
-- [Added](#added-2)
+- [Added](#added-3)
   * [\[ appliance \]](#-appliance-)
     + [alternateManagementInterface](#alternatemanagementinterface-1)
       - [Update Secure Router alternate management interface settings for a network](#update-secure-router-alternate-management-interface-settings-for-a-network-1)
   * [\[ organizations \]](#-organizations-)
     + [appliance](#appliance-2)
       - [List Secure Router alternate management interface settings by network](#list-secure-router-alternate-management-interface-settings-by-network)
-- [Changed](#changed-2)
+- [Changed](#changed-3)
   * [\[ administered \]](#-administered-)
-    + [assistant](#assistant-2)
+    + [assistant](#assistant-3)
       - [Create a synchronous AI assistant chat completion for user-wide threads](#create-a-synchronous-ai-assistant-chat-completion-for-user-wide-threads)
       - [List all active user-wide conversation threads for the authenticated user.](#list-all-active-user-wide-conversation-threads-for-the-authenticated-user)
       - [Create a user-wide conversation thread for multi-turn AI assistant interactions.](#create-a-user-wide-conversation-thread-for-multi-turn-ai-assistant-interactions)
@@ -4444,7 +5175,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
     + [appliance](#appliance-3)
       - [Return the third party VPN peers for an organization](#return-the-third-party-vpn-peers-for-an-organization)
       - [Update the third party VPN peers for an organization](#update-the-third-party-vpn-peers-for-an-organization)
-    + [assistant](#assistant-3)
+    + [assistant](#assistant-4)
       - [List the AI assistant's available capabilities and agents for this organization.](#list-the-ai-assistants-available-capabilities-and-agents-for-this-organization)
       - [Create a synchronous AI assistant chat completion](#create-a-synchronous-ai-assistant-chat-completion)
       - [List all active conversation threads for the authenticated user.](#list-all-active-conversation-threads-for-the-authenticated-user)
@@ -4458,8 +5189,8 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
       - [Return a single artifact with its full content.](#return-a-single-artifact-with-its-full-content)
       - [Return all feedback entries previously submitted for a specific message in a thread.](#return-all-feedback-entries-previously-submitted-for-a-specific-message-in-a-thread)
       - [Record a feedback entry for a specific assistant message](#record-a-feedback-entry-for-a-specific-assistant-message)
-    + [assurance](#assurance-3)
-      - [Summarizes wired connection successes and failures by client.](#summarizes-wired-connection-successes-and-failures-by-client-1)
+    + [assurance](#assurance-4)
+      - [Summarizes wired connection successes and failures by client.](#summarizes-wired-connection-successes-and-failures-by-client-2)
     + [mcf](#mcf-4)
       - [Returns cloud-provider region records correlated with MCN vPOP capacity](#returns-cloud-provider-region-records-correlated-with-mcn-vpop-capacity)
     + [routing](#routing-2)
@@ -4467,13 +5198,13 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
       - [Add an organization-wide VRF (Virtual Routing and Forwarding)](#add-an-organization-wide-vrf-virtual-routing-and-forwarding-1)
       - [List existing organization-wide VRFs (Virtual Routing and Forwarding) overviews.](#list-existing-organization-wide-vrfs-virtual-routing-and-forwarding-overviews)
       - [Update an organization-wide VRF (Virtual Routing and Forwarding)](#update-an-organization-wide-vrf-virtual-routing-and-forwarding-1)
-    + [switch](#switch-2)
-      - [List software update statuses for Cloud Monitoring for Catalyst switches in one paginated device table](#list-software-update-statuses-for-cloud-monitoring-for-catalyst-switches-in-one-paginated-device-table)
+    + [switch](#switch-3)
+      - [List software update statuses for Cloud Monitoring for Catalyst switches in one paginated device table](#list-software-update-statuses-for-cloud-monitoring-for-catalyst-switches-in-one-paginated-device-table-1)
   * [\[ sm \]](#-sm-)
     + [bypassActivationLockAttempts](#bypassactivationlockattempts)
       - [Bypass activation lock attempt](#bypass-activation-lock-attempt)
       - [Bypass activation lock attempt status](#bypass-activation-lock-attempt-status)
-    + [devices](#devices-1)
+    + [devices](#devices-2)
       - [Reboot a set of endpoints](#reboot-a-set-of-endpoints)
       - [Shutdown a set of endpoints](#shutdown-a-set-of-endpoints)
       - [Install applications on a device](#install-applications-on-a-device)
@@ -4488,12 +5219,12 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
   * [\[ wireless \]](#-wireless-)
     + [clients](#clients)
       - [Fetch the health scores for a given client on this network](#fetch-the-health-scores-for-a-given-client-on-this-network)
-    + [devices](#devices-2)
+    + [devices](#devices-3)
       - [Fetch the health scores of all APs on this network](#fetch-the-health-scores-of-all-aps-on-this-network)
     + [electronicShelfLabel](#electronicshelflabel)
       - [Update the ESL settings of a wireless network](#update-the-esl-settings-of-a-wireless-network)
       - [Get a list of all ESL eligible devices of a network](#get-a-list-of-all-esl-eligible-devices-of-a-network)
-    + [ssids](#ssids-4)
+    + [ssids](#ssids-5)
       - [Display the overrides for this SSID](#display-the-overrides-for-this-ssid)
       - [Update the overrides for this SSID](#update-the-overrides-for-this-ssid)
  
@@ -5534,7 +6265,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/overrides`_
 
 ## v1.75.1-beta.0
 
-- [Added](#added-3)
+- [Added](#added-4)
   * [\[ organizations \]](#-organizations-)
     + [mcf](#mcf-5)
       - [Lists the organization's MCN AutoVPN connectors.](#lists-the-organizations-mcn-autovpn-connectors)
@@ -5546,9 +6277,9 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/overrides`_
       - [Detaches a Meraki AutoVPN spoke from its MCN regions.](#detaches-a-meraki-autovpn-spoke-from-its-mcn-regions)
       - [Returns the AutoVPN hub budget for a Meraki spoke network.](#returns-the-autovpn-hub-budget-for-a-meraki-spoke-network)
       - [Replaces the complete desired MCN region set for a Meraki AutoVPN spoke.](#replaces-the-complete-desired-mcn-region-set-for-a-meraki-autovpn-spoke)
-- [Changed](#changed-3)
+- [Changed](#changed-4)
   * [\[ administered \]](#-administered-)
-    + [assistant](#assistant-4)
+    + [assistant](#assistant-5)
       - [Create a synchronous AI assistant chat completion for user-wide threads](#create-a-synchronous-ai-assistant-chat-completion-for-user-wide-threads-1)
       - [List all active user-wide conversation threads for the authenticated user.](#list-all-active-user-wide-conversation-threads-for-the-authenticated-user-1)
       - [Return a single user-wide conversation thread.](#return-a-single-user-wide-conversation-thread-1)
@@ -5556,7 +6287,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/overrides`_
       - [Create a new chat message in an existing user-wide thread.](#create-a-new-chat-message-in-an-existing-user-wide-thread-2)
       - [Return a single message in a user-wide conversation thread.](#return-a-single-message-in-a-user-wide-conversation-thread-1)
   * [\[ organizations \]](#-organizations--1)
-    + [assistant](#assistant-5)
+    + [assistant](#assistant-6)
       - [Create a synchronous AI assistant chat completion](#create-a-synchronous-ai-assistant-chat-completion-1)
       - [List all active conversation threads for the authenticated user.](#list-all-active-conversation-threads-for-the-authenticated-user-1)
       - [Return a single conversation thread.](#return-a-single-conversation-thread-1)
@@ -5564,9 +6295,9 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/overrides`_
       - [Create a new chat message in an existing thread.](#create-a-new-chat-message-in-an-existing-thread-2)
       - [Return a single message in a conversation thread.](#return-a-single-message-in-a-conversation-thread-1)
       - [List artifacts attached to a specific message](#list-artifacts-attached-to-a-specific-message-1)
-    + [assurance](#assurance-4)
+    + [assurance](#assurance-5)
       - [Returns network server health in organization by server.](#returns-network-server-health-in-organization-by-server)
-      - [Summarizes wired connection successes and failures by client.](#summarizes-wired-connection-successes-and-failures-by-client-2)
+      - [Summarizes wired connection successes and failures by client.](#summarizes-wired-connection-successes-and-failures-by-client-3)
     + [mcf](#mcf-6)
       - [Returns the MCN organization record associated with the Meraki Dashboard organization identified by `organizationId`](#returns-the-mcn-organization-record-associated-with-the-meraki-dashboard-organization-identified-by-organizationid)
       - [Returns Meraki and Manual IPsec records represented as MCN Sites for site-to-cloud connectivity in the specified organization](#returns-meraki-and-manual-ipsec-records-represented-as-mcn-sites-for-site-to-cloud-connectivity-in-the-specified-organization)
@@ -5576,7 +6307,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/overrides`_
       - [Get all known client groups for the organization](#get-all-known-client-groups-for-the-organization-1)
     + [spaces](#spaces)
       - [List the buildings belonging to the organization](#list-the-buildings-belonging-to-the-organization)
-    + [switch](#switch-3)
+    + [switch](#switch-4)
       - [List all BGP deployment information for multiple peer groups or address families configured in the given organization, including profile information, peer group address family information, neighbors, and listen ranges](#list-all-bgp-deployment-information-for-multiple-peer-groups-or-address-families-configured-in-the-given-organization-including-profile-information-peer-group-address-family-information-neighbors-and-listen-ranges)
       - [List the listen ranges configured for BGP in the given organization](#list-the-listen-ranges-configured-for-bgp-in-the-given-organization)
       - [Create and update listen ranges, update peers' enabled flag, and delete peer groups for a BGP router](#create-and-update-listen-ranges-update-peers-enabled-flag-and-delete-peer-groups-for-a-bgp-router-1)
@@ -6331,7 +7062,7 @@ PUT _`/networks/{networkId}/switch/accessPolicies/{accessPolicyNumber}`_
 
 ## v1.75.0-beta.1
 
-- [Added](#added-4)
+- [Added](#added-5)
   * [\[ appliance \]](#-appliance-)
     + [security](#security-1)
       - [Update HTTPS inspection configuration for a network.](#update-https-inspection-configuration-for-a-network)
@@ -6343,7 +7074,7 @@ PUT _`/networks/{networkId}/switch/accessPolicies/{accessPolicyNumber}`_
     + [appliance](#appliance-4)
       - [List HTTPS inspection status and configuration for appliances in the organization.](#list-https-inspection-status-and-configuration-for-appliances-in-the-organization)
       - [Returns Site-to-site VPN stats (loss, latency, jitter, MOS) for all VPN connections in an organization](#returns-site-to-site-vpn-stats-loss-latency-jitter-mos-for-all-vpn-connections-in-an-organization)
-- [Changed](#changed-4)
+- [Changed](#changed-5)
   * [\[ appliance \]](#-appliance--1)
     + [interfaces](#interfaces-1)
       - [Create wired L3 interface](#create-wired-l3-interface-1)
@@ -6369,7 +7100,7 @@ PUT _`/networks/{networkId}/switch/accessPolicies/{accessPolicyNumber}`_
       - [Get the list of available IPsec SLA policies for an organization](#get-the-list-of-available-ipsec-sla-policies-for-an-organization)
       - [Return the third party VPN peers for an organization](#return-the-third-party-vpn-peers-for-an-organization-1)
       - [Update the third party VPN peers for an organization](#update-the-third-party-vpn-peers-for-an-organization-1)
-    + [devices](#devices-3)
+    + [devices](#devices-4)
       - [List cellular data management profiles in this organization](#list-cellular-data-management-profiles-in-this-organization)
       - [List Cellular Data Management Profile assignments in this organization](#list-cellular-data-management-profile-assignments-in-this-organization)
     + [insight](#insight)
@@ -7184,7 +7915,7 @@ GET _`/networks/{networkId}/wireless/electronicShelfLabel`_
 
 ## v1.75.0-beta.0
 
-- [Added](#added-5)
+- [Added](#added-6)
   * [\[ organizations \]](#-organizations-)
     + [campusGateway](#campusgateway-1)
       - [Return the latest CPU load averages reported by Campus Gateway devices.](#return-the-latest-cpu-load-averages-reported-by-campus-gateway-devices)
@@ -7195,10 +7926,10 @@ GET _`/networks/{networkId}/wireless/electronicShelfLabel`_
       - [Lists summary consumer metrics for devices.](#lists-summary-consumer-metrics-for-devices)
       - [Lists summary consumer metrics for networks.](#lists-summary-consumer-metrics-for-networks)
       - [Returns aggregated consumer metrics for all networks in the organization](#returns-aggregated-consumer-metrics-for-all-networks-in-the-organization)
-    + [switch](#switch-4)
-      - [Create a device-scoped software update batch for up to 50 selected Cloud Monitoring for Catalyst switches](#create-a-device-scoped-software-update-batch-for-up-to-50-selected-cloud-monitoring-for-catalyst-switches-1)
+    + [switch](#switch-5)
+      - [Create a device-scoped software update batch for up to 50 selected Cloud Monitoring for Catalyst switches](#create-a-device-scoped-software-update-batch-for-up-to-50-selected-cloud-monitoring-for-catalyst-switches-2)
       - [Cancel pending device-scoped software updates within one or more batches before execution begins](#cancel-pending-device-scoped-software-updates-within-one-or-more-batches-before-execution-begins-1)
-      - [List software update statuses for Cloud Monitoring for Catalyst switches in one paginated device table](#list-software-update-statuses-for-cloud-monitoring-for-catalyst-switches-in-one-paginated-device-table-1)
+      - [List software update statuses for Cloud Monitoring for Catalyst switches in one paginated device table](#list-software-update-statuses-for-cloud-monitoring-for-catalyst-switches-in-one-paginated-device-table-2)
       - [Returns a paginated list of accessible Cloud Monitoring for Catalyst switches and the complete list of destination software versions for each switch](#returns-a-paginated-list-of-accessible-cloud-monitoring-for-catalyst-switches-and-the-complete-list-of-destination-software-versions-for-each-switch)
     + [wireless](#wireless-7)
       - [List the IoT role for each device in an organization](#list-the-iot-role-for-each-device-in-an-organization)
@@ -7208,7 +7939,7 @@ GET _`/networks/{networkId}/wireless/electronicShelfLabel`_
       - [Retrieve a list of ranging jobs that measure the distances between APs by performing ranging operations.](#retrieve-a-list-of-ranging-jobs-that-measure-the-distances-between-aps-by-performing-ranging-operations)
       - [List the ranging measurements](#list-the-ranging-measurements)
   * [\[ wireless \]](#-wireless-)
-    + [devices](#devices-4)
+    + [devices](#devices-5)
       - [Batch update IoT roles for a list of devices in a network](#batch-update-iot-roles-for-a-list-of-devices-in-a-network)
     + [iot](#iot)
       - [Update the IoT roles for a wireless network](#update-the-iot-roles-for-a-wireless-network)
@@ -7217,15 +7948,15 @@ GET _`/networks/{networkId}/wireless/electronicShelfLabel`_
       - [Delete all the asset tracking groups for a floor plan in a network](#delete-all-the-asset-tracking-groups-for-a-floor-plan-in-a-network)
       - [Create asset tracking groups for a floor plan in a network](#create-asset-tracking-groups-for-a-floor-plan-in-a-network)
       - [Schedule ranging jobs for one or more floor plans in a network](#schedule-ranging-jobs-for-one-or-more-floor-plans-in-a-network)
-- [Changed](#changed-5)
+- [Changed](#changed-6)
   * [\[ devices \]](#-devices-)
-    + [switch](#switch-5)
+    + [switch](#switch-6)
       - [Update a layer 3 interface DHCP configuration for a switch](#update-a-layer-3-interface-dhcp-configuration-for-a-switch)
   * [\[ organizations \]](#-organizations--1)
     + [admins](#admins-1)
       - [Create a new dashboard administrator](#create-a-new-dashboard-administrator-1)
       - [Update an administrator](#update-an-administrator-1)
-    + [assurance](#assurance-5)
+    + [assurance](#assurance-6)
       - [Provides insights into wireless capacity experience by network.](#provides-insights-into-wireless-capacity-experience-by-network)
       - [Provides insights into wireless coverage experience by network.](#provides-insights-into-wireless-coverage-experience-by-network)
       - [Provides insights into wireless successful connects experience by network.](#provides-insights-into-wireless-successful-connects-experience-by-network-1)
@@ -7233,7 +7964,7 @@ GET _`/networks/{networkId}/wireless/electronicShelfLabel`_
     + [campusGateway](#campusgateway-2)
       - [List the details of APs tunneling through the Campus Gateway clusters](#list-the-details-of-aps-tunneling-through-the-campus-gateway-clusters)
       - [List the count of connections(APs) with tunneling status up and down through the Campus Gateway clusters](#list-the-count-of-connectionsaps-with-tunneling-status-up-and-down-through-the-campus-gateway-clusters)
-    + [devices](#devices-5)
+    + [devices](#devices-6)
       - [List layer 2 topology links originating from devices in an organization.](#list-layer-2-topology-links-originating-from-devices-in-an-organization)
     + [mcf](#mcf-7)
       - [Returns organization connection, VPC, Site, and region counts derived from Zero Trust Routing and tunnel health.](#returns-organization-connection-vpc-site-and-region-counts-derived-from-zero-trust-routing-and-tunnel-health)
@@ -7241,7 +7972,7 @@ GET _`/networks/{networkId}/wireless/electronicShelfLabel`_
       - [Get all nac authorization policies for this organization](#get-all-nac-authorization-policies-for-this-organization)
       - [Create a rule in an authorization policy set of an organization](#create-a-rule-in-an-authorization-policy-set-of-an-organization-1)
       - [Update an existing rule of an authorization policy set within an organization](#update-an-existing-rule-of-an-authorization-policy-set-within-an-organization-1)
-    + [switch](#switch-6)
+    + [switch](#switch-7)
       - [List the BGP peer groups configured in the given organization](#list-the-bgp-peer-groups-configured-in-the-given-organization)
       - [List all BGP deployment information for multiple peer groups or address families configured in the given organization, including profile information, peer group address family information, neighbors, and listen ranges](#list-all-bgp-deployment-information-for-multiple-peer-groups-or-address-families-configured-in-the-given-organization-including-profile-information-peer-group-address-family-information-neighbors-and-listen-ranges-1)
       - [Create or update a peer group, in addition to an associated peer group profile, peer group address family binding, peer group address family binding profile and routing policies associated with the peer group](#create-or-update-a-peer-group-in-addition-to-an-associated-peer-group-profile-peer-group-address-family-binding-peer-group-address-family-binding-profile-and-routing-policies-associated-with-the-peer-group-1)
@@ -8308,7 +9039,7 @@ PUT _`/networks/{networkId}/wireless/ethernet/ports/profiles/{profileId}`_
 ## v1.74.0-beta.4
 
 
-- [Added](#added-6)
+- [Added](#added-7)
   * [\[ organizations \]](#-organizations-)
     + [campusGateway](#campusgateway-3)
       - [List mDNS service definitions visible to the caller in an organization.](#list-mdns-service-definitions-visible-to-the-caller-in-an-organization)
@@ -8328,14 +9059,14 @@ cards](#returns-the-aggregate-values-required-to-populate-organization-summary-c
   * [\[ spaces \]](#-spaces-)
     + [auth](#auth-1)
       - [Set the Spaces token](#set-the-spaces-token-1)
-- [Changed](#changed-6)
+- [Changed](#changed-7)
   * [\[ devices \]](#-devices-)
     + [appliance](#appliance-7)
       - [Return the uplink settings for a secure router or security appliance](#return-the-uplink-settings-for-a-secure-router-or-security-appliance)
       - [Update the uplink settings for a secure router or security appliance](#update-the-uplink-settings-for-a-secure-router-or-security-appliance)
     + [claim](#claim)
       - [Claim a vMX into a network](#claim-a-vmx-into-a-network)
-    + [switch](#switch-7)
+    + [switch](#switch-8)
       - [Return a layer 3 interface DHCP configuration for a switch](#return-a-layer-3-interface-dhcp-configuration-for-a-switch)
       - [Update a layer 3 interface DHCP configuration for a switch](#update-a-layer-3-interface-dhcp-configuration-for-a-switch-1)
       - [List layer 3 static routes for a switch](#list-layer-3-static-routes-for-a-switch)
@@ -8353,13 +9084,13 @@ cards](#returns-the-aggregate-values-required-to-populate-organization-summary-c
     + [api](#api-1)
       - [List pipelines with operation and status metadata, sorted by pipeline ID](#list-pipelines-with-operation-and-status-metadata-sorted-by-pipeline-id)
       - [Retrieves pipeline overviews with aggregated job status counts](#retrieves-pipeline-overviews-with-aggregated-job-status-counts)
-    + [assurance](#assurance-6)
+    + [assurance](#assurance-7)
       - [Return all health alerts for an organization](#return-all-health-alerts-for-an-organization)
       - [Return overview of active health alerts for an organization](#return-overview-of-active-health-alerts-for-an-organization)
       - [Return a Summary of Alerts grouped by network and severity](#return-a-summary-of-alerts-grouped-by-network-and-severity)
       - [Return a Summary of Alerts grouped by type and severity](#return-a-summary-of-alerts-grouped-by-type-and-severity)
       - [Returns historical health alert overviews](#returns-historical-health-alert-overviews)
-      - [Summarizes wired connection successes and failures by client.](#summarizes-wired-connection-successes-and-failures-by-client-3)
+      - [Summarizes wired connection successes and failures by client.](#summarizes-wired-connection-successes-and-failures-by-client-4)
     + [brandingPolicies](#brandingpolicies)
       - [List the branding policies of an organization](#list-the-branding-policies-of-an-organization)
       - [Add a new branding policy to an organization](#add-a-new-branding-policy-to-an-organization)
@@ -8370,7 +9101,7 @@ cards](#returns-the-aggregate-values-required-to-populate-organization-summary-c
       - [Create a new configuration template](#create-a-new-configuration-template)
       - [Return a single configuration template](#return-a-single-configuration-template)
       - [Update a configuration template](#update-a-configuration-template)
-    + [devices](#devices-6)
+    + [devices](#devices-7)
       - [List the devices in an organization that have been assigned to a network.](#list-the-devices-in-an-organization-that-have-been-assigned-to-a-network)
     + [iam](#iam-2)
       - [Create an identity provider for an organization](#create-an-identity-provider-for-an-organization)
@@ -8395,7 +9126,7 @@ VPCs and Sites in the requested trailing window](#returns-aligned-aggregate-and-
     + [snmp](#snmp)
       - [Return the SNMP settings for an organization](#return-the-snmp-settings-for-an-organization)
       - [Update the SNMP settings for an organization](#update-the-snmp-settings-for-an-organization)
-    + [switch](#switch-8)
+    + [switch](#switch-9)
       - [Create a port profile in an organization](#create-a-port-profile-in-an-organization)
       - [Update a port profile in an organization](#update-a-port-profile-in-an-organization)
       - [List layer 3 static routes for switches in an organization](#list-layer-3-static-routes-for-switches-in-an-organization)
@@ -9621,24 +10352,24 @@ PUT _`/networks/{networkId}/switch/stacks/{switchStackId}/routing/staticRoutes/{
 ## v1.74.0-beta.3
 
 
-- [Changed](#changed-7)
+- [Changed](#changed-8)
   * [\[ administered \]](#-administered-)
-    + [assistant](#assistant-6)
+    + [assistant](#assistant-7)
       - [Create a synchronous AI assistant chat completion for user-wide threads](#create-a-synchronous-ai-assistant-chat-completion-for-user-wide-threads-2)
   * [\[ appliance \]](#-appliance-)
     + [trafficShaping](#trafficshaping-1)
       - [Display the traffic shaping settings rules for a Security Appliance or Secure Router network](#display-the-traffic-shaping-settings-rules-for-a-security-appliance-or-secure-router-network)
       - [Update the traffic shaping settings rules for a Security Appliance or Secure Router network](#update-the-traffic-shaping-settings-rules-for-a-security-appliance-or-secure-router-network)
   * [\[ devices \]](#-devices-)
-    + [switch](#switch-9)
+    + [switch](#switch-10)
       - [List layer 3 interfaces for a switch](#list-layer-3-interfaces-for-a-switch)
       - [Create a layer 3 interface for a switch](#create-a-layer-3-interface-for-a-switch-1)
       - [Return a layer 3 interface for a switch](#return-a-layer-3-interface-for-a-switch)
       - [Update a layer 3 interface for a switch](#update-a-layer-3-interface-for-a-switch-1)
   * [\[ organizations \]](#-organizations-)
-    + [assistant](#assistant-7)
+    + [assistant](#assistant-8)
       - [Create a synchronous AI assistant chat completion](#create-a-synchronous-ai-assistant-chat-completion-2)
-    + [assurance](#assurance-7)
+    + [assurance](#assurance-8)
       - [Return all health alerts for an organization](#return-all-health-alerts-for-an-organization-1)
       - [Return overview of active health alerts for an organization](#return-overview-of-active-health-alerts-for-an-organization-1)
       - [Return a Summary of Alerts grouped by network and severity](#return-a-summary-of-alerts-grouped-by-network-and-severity-1)
@@ -9651,13 +10382,13 @@ PUT _`/networks/{networkId}/switch/stacks/{switchStackId}/routing/staticRoutes/{
       - [Summarizes wireless post connection capacity successes and failures by network.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-network-8)
       - [Summarizes wireless post connection capacity successes and failures by device.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-device-2)
       - [Summarizes wireless post connection capacity successes and failures by ssid.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-ssid-2)
-      - [Summarizes wireless coverage successes and failures by network.](#summarizes-wireless-coverage-successes-and-failures-by-network-1)
-      - [Summarizes wireless coverage successes and failures by band.](#summarizes-wireless-coverage-successes-and-failures-by-band-1)
-      - [Summarizes wireless coverage successes and failures by client.](#summarizes-wireless-coverage-successes-and-failures-by-client-1)
-      - [Summarizes wireless coverage successes and failures by client OS.](#summarizes-wireless-coverage-successes-and-failures-by-client-os-1)
-      - [Summarizes wireless coverage successes and failures by client type.](#summarizes-wireless-coverage-successes-and-failures-by-client-type-1)
-      - [Summarizes wireless coverage successes and failures by device.](#summarizes-wireless-coverage-successes-and-failures-by-device-1)
-      - [Summarizes wireless coverage successes and failures by SSID.](#summarizes-wireless-coverage-successes-and-failures-by-ssid-1)
+      - [Summarizes wireless coverage successes and failures by network.](#summarizes-wireless-coverage-successes-and-failures-by-network-2)
+      - [Summarizes wireless coverage successes and failures by band.](#summarizes-wireless-coverage-successes-and-failures-by-band-2)
+      - [Summarizes wireless coverage successes and failures by client.](#summarizes-wireless-coverage-successes-and-failures-by-client-2)
+      - [Summarizes wireless coverage successes and failures by client OS.](#summarizes-wireless-coverage-successes-and-failures-by-client-os-2)
+      - [Summarizes wireless coverage successes and failures by client type.](#summarizes-wireless-coverage-successes-and-failures-by-client-type-2)
+      - [Summarizes wireless coverage successes and failures by device.](#summarizes-wireless-coverage-successes-and-failures-by-device-2)
+      - [Summarizes wireless coverage successes and failures by SSID.](#summarizes-wireless-coverage-successes-and-failures-by-ssid-2)
     + [certificates](#certificates)
       - [Gets all or specific certificates for an organization](#gets-all-or-specific-certificates-for-an-organization)
       - [Import certificate for this organization](#import-certificate-for-this-organization)
@@ -9665,12 +10396,12 @@ PUT _`/networks/{networkId}/switch/stacks/{switchStackId}/routing/staticRoutes/{
     + [nac](#nac-3)
       - [List the NAC Sessions for this organization](#list-the-nac-sessions-for-this-organization)
       - [Return the details of selected NAC Sessions](#return-the-details-of-selected-nac-sessions)
-    + [networks](#networks-1)
+    + [networks](#networks-2)
       - [List the network groups in an organization](#list-the-network-groups-in-an-organization)
     + [snmp](#snmp-1)
       - [Return the SNMP settings for an organization](#return-the-snmp-settings-for-an-organization-1)
       - [Update the SNMP settings for an organization](#update-the-snmp-settings-for-an-organization-1)
-    + [switch](#switch-10)
+    + [switch](#switch-11)
       - [Create a BGP router, in addition to an associated address family, address family prefixes, and address family profile](#create-a-bgp-router-in-addition-to-an-associated-address-family-address-family-prefixes-and-address-family-profile-2)
       - [List all BGP deployment information for routers configured in a given organization, including all address families](#list-all-bgp-deployment-information-for-routers-configured-in-a-given-organization-including-all-address-families-1)
   * [\[ switch \]](#-switch-)
@@ -10455,16 +11186,16 @@ PUT _`/networks/{networkId}/vlanProfiles/{iname}`_
 ## v1.74.0-beta.2
 
 
-- [Added](#added-7)
+- [Added](#added-8)
   * [\[ devices \]](#-devices-)
     + [wireless](#wireless-8)
       - [Replace the complete list of preferred gateways for this device](#replace-the-complete-list-of-preferred-gateways-for-this-device)
   * [\[ organizations \]](#-organizations-)
-    + [switch](#switch-11)
+    + [switch](#switch-12)
       - [List switch update retry candidates in an organization.](#list-switch-update-retry-candidates-in-an-organization)
     + [wireless](#wireless-9)
       - [List preferred gateways for this organization by device](#list-preferred-gateways-for-this-organization-by-device)
-- [Changed](#changed-8)
+- [Changed](#changed-9)
   * [\[ appliance \]](#-appliance-)
     + [security](#security-2)
       - [Returns all supported intrusion settings for an MX network](#returns-all-supported-intrusion-settings-for-an-mx-network)
@@ -10473,7 +11204,7 @@ PUT _`/networks/{networkId}/vlanProfiles/{iname}`_
       - [Return the site-to-site VPN settings of a network](#return-the-site-to-site-vpn-settings-of-a-network-1)
       - [Update the site-to-site VPN settings of a network](#update-the-site-to-site-vpn-settings-of-a-network-1)
   * [\[ organizations \]](#-organizations--1)
-    + [assurance](#assurance-8)
+    + [assurance](#assurance-9)
       - [Return all health alerts for an organization](#return-all-health-alerts-for-an-organization-2)
       - [Return overview of active health alerts for an organization](#return-overview-of-active-health-alerts-for-an-organization-2)
       - [Return a Summary of Alerts grouped by network and severity](#return-a-summary-of-alerts-grouped-by-network-and-severity-2)
@@ -10508,7 +11239,7 @@ PUT _`/networks/{networkId}/vlanProfiles/{iname}`_
       - [Return the details of selected NAC Sessions](#return-the-details-of-selected-nac-sessions-1)
     + [routing](#routing-3)
       - [Update an organization-wide VRF (Virtual Routing and Forwarding)](#update-an-organization-wide-vrf-virtual-routing-and-forwarding-2)
-    + [switch](#switch-12)
+    + [switch](#switch-13)
       - [Create a BGP router, in addition to an associated address family, address family prefixes, and address family profile](#create-a-bgp-router-in-addition-to-an-associated-address-family-address-family-prefixes-and-address-family-profile-3)
       - [List all BGP deployment information for routers configured in a given organization, including all address families](#list-all-bgp-deployment-information-for-routers-configured-in-a-given-organization-including-all-address-families-2)
     + [wireless](#wireless-10)
@@ -11311,12 +12042,12 @@ PUT _`/networks/{networkId}/wireless/radio/rrm`_
 ## v1.74.0-beta.1
 
 
-- [Added](#added-8)
+- [Added](#added-9)
   * [\[ organizations \]](#-organizations-)
     + [appliance](#appliance-8)
       - [List MX appliance port RADIUS settings by network](#list-mx-appliance-port-radius-settings-by-network)
-    + [assurance](#assurance-9)
-      - [Summarizes wired connection successes and failures by VLAN.](#summarizes-wired-connection-successes-and-failures-by-vlan-1)
+    + [assurance](#assurance-10)
+      - [Summarizes wired connection successes and failures by VLAN.](#summarizes-wired-connection-successes-and-failures-by-vlan-2)
     + [mcf](#mcf-10)
       - [Replaces secret material for an existing Microsoft Azure or Google Cloud integration after validating that the credential belongs to the existing principal](#replaces-secret-material-for-an-existing-microsoft-azure-or-google-cloud-integration-after-validating-that-the-credential-belongs-to-the-existing-principal-1)
       - [Lists cloud accounts, networks, and subnets that discovery no longer
@@ -11327,15 +12058,15 @@ top-level matches](#accepts-up-to-100-explicitly-identified-resources-or-selects
     + [wireless](#wireless-11)
       - [List a paginated snapshot of current radio status for wireless devices in an organization](#list-a-paginated-snapshot-of-current-radio-status-for-wireless-devices-in-an-organization-1)
   * [\[ wireless \]](#-wireless-)
-    + [ssids](#ssids-5)
+    + [ssids](#ssids-6)
       - [Display the overrides for this SSID](#display-the-overrides-for-this-ssid-1)
       - [Update the overrides for this SSID](#update-the-overrides-for-this-ssid-1)
-- [Changed](#changed-9)
+- [Changed](#changed-10)
   * [\[ devices \]](#-devices-)
     + [liveTools](#livetools-3)
       - [Enqueue a job to perform a ARP table request for the device](#enqueue-a-job-to-perform-a-arp-table-request-for-the-device-1)
       - [Return an ARP table live tool job.](#return-an-arp-table-live-tool-job-2)
-    + [switch](#switch-13)
+    + [switch](#switch-14)
       - [List layer 3 interfaces for a switch](#list-layer-3-interfaces-for-a-switch-1)
       - [Create a layer 3 interface for a switch](#create-a-layer-3-interface-for-a-switch-2)
       - [Return a layer 3 interface for a switch](#return-a-layer-3-interface-for-a-switch-1)
@@ -11343,7 +12074,7 @@ top-level matches](#accepts-up-to-100-explicitly-identified-resources-or-selects
   * [\[ organizations \]](#-organizations--1)
     + [appliance](#appliance-9)
       - [List the VLANs for an Organization](#list-the-vlans-for-an-organization)
-    + [assurance](#assurance-10)
+    + [assurance](#assurance-11)
       - [Return all health alerts for an organization](#return-all-health-alerts-for-an-organization-3)
       - [Return overview of active health alerts for an organization](#return-overview-of-active-health-alerts-for-an-organization-3)
       - [Return a Summary of Alerts grouped by network and severity](#return-a-summary-of-alerts-grouped-by-network-and-severity-3)
@@ -11352,7 +12083,7 @@ top-level matches](#accepts-up-to-100-explicitly-identified-resources-or-selects
       - [Summarizes wireless post connection capacity successes and failures by network.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-network-9)
       - [Time-series of wireless post connection capacity successes and failures by network.](#time-series-of-wireless-post-connection-capacity-successes-and-failures-by-network-1)
       - [Time-series of wireless coverage successes and failures by network.](#time-series-of-wireless-coverage-successes-and-failures-by-network-1)
-    + [devices](#devices-7)
+    + [devices](#devices-8)
       - [List the most recent status information for power modules in rackmount MX and MS devices that support them](#list-the-most-recent-status-information-for-power-modules-in-rackmount-mx-and-ms-devices-that-support-them)
     + [mcf](#mcf-11)
       - [Returns the MCN organization record associated with the Meraki Dashboard organization identified by `organizationId`](#returns-the-mcn-organization-record-associated-with-the-meraki-dashboard-organization-identified-by-organizationid-2)
@@ -11419,7 +12150,7 @@ contribution](#transitions-the-organization-scoped-intent-to-pending_delete-and-
 selections, and current asynchronous realization status.](#returns-one-organization-scoped-zero-trust-routing-intent-its-endpoint-selections-and-current-asynchronous-realization-status)
     + [secureConnect](#secureconnect)
       - [Provides a list of private resources for an organization.](#provides-a-list-of-private-resources-for-an-organization)
-    + [switch](#switch-14)
+    + [switch](#switch-15)
       - [Create a port profile in an organization](#create-a-port-profile-in-an-organization-1)
       - [Get detailed information about a port profile](#get-detailed-information-about-a-port-profile)
       - [Update a port profile in an organization](#update-a-port-profile-in-an-organization-1)
@@ -12832,11 +13563,11 @@ PUT _`/networks/{networkId}/switch/stacks/{switchStackId}/routing/interfaces/{in
 ## v1.74.0-beta.0
 
 
-- [Added](#added-9)
+- [Added](#added-10)
   * [\[ organizations \]](#-organizations-)
-    + [assurance](#assurance-11)
+    + [assurance](#assurance-12)
       - [Returns the wireless experience networks with the most impacted clients, including client counts, impacted experience metrics, and the top failure contributor for each network.](#returns-the-wireless-experience-networks-with-the-most-impacted-clients-including-client-counts-impacted-experience-metrics-and-the-top-failure-contributor-for-each-network)
-- [Changed](#changed-10)
+- [Changed](#changed-11)
   * [\[ appliance \]](#-appliance-)
     + [interfaces](#interfaces-2)
       - [Update wired L3 interface](#update-wired-l3-interface-2)
@@ -12847,7 +13578,7 @@ PUT _`/networks/{networkId}/switch/stacks/{switchStackId}/routing/interfaces/{in
       - [Return the uplink settings for a secure router or security appliance](#return-the-uplink-settings-for-a-secure-router-or-security-appliance-1)
       - [Update the uplink settings for a secure router or security appliance](#update-the-uplink-settings-for-a-secure-router-or-security-appliance-1)
   * [\[ organizations \]](#-organizations--1)
-    + [assurance](#assurance-12)
+    + [assurance](#assurance-13)
       - [Returns network server health in organization by server type.](#returns-network-server-health-in-organization-by-server-type)
       - [Summarizes wireless connection successes and failures by network.](#summarizes-wireless-connection-successes-and-failures-by-network)
       - [Summarizes wireless connection successes and failures by band.](#summarizes-wireless-connection-successes-and-failures-by-band-4)
@@ -13333,7 +14064,7 @@ GET _`/organizations/{organizationId}/wireless/clients/overview/byDevice`_
 ## v1.73.0-beta.3
 
 
-- [Added](#added-10)
+- [Added](#added-11)
   * [\[ organizations \]](#-organizations-)
     + [mcf](#mcf-12)
       - [Return the MCF details stored for the Meraki organization identified by organizationId](#return-the-mcf-details-stored-for-the-meraki-organization-identified-by-organizationid)
@@ -13390,12 +14121,12 @@ under each resource entry](#returns-tunnel-status-grouped-by-vpc-or-site-with-me
       - [Get a single Zero Trust Routing intent by ID](#get-a-single-zero-trust-routing-intent-by-id)
     + [sase](#sase-1)
       - [Create a provisioning pipeline that bulk updates multiple already attached Secure Access sites to one selected region.](#create-a-provisioning-pipeline-that-bulk-updates-multiple-already-attached-secure-access-sites-to-one-selected-region-1)
-- [Changed](#changed-11)
+- [Changed](#changed-12)
   * [\[ organizations \]](#-organizations--1)
     + [api](#api-2)
       - [List pipelines with operation and status metadata, sorted by pipeline ID](#list-pipelines-with-operation-and-status-metadata-sorted-by-pipeline-id-1)
       - [Retrieves pipeline overviews with aggregated job status counts](#retrieves-pipeline-overviews-with-aggregated-job-status-counts-1)
-    + [assurance](#assurance-13)
+    + [assurance](#assurance-14)
       - [Return all health alerts for an organization](#return-all-health-alerts-for-an-organization-4)
       - [Return overview of active health alerts for an organization](#return-overview-of-active-health-alerts-for-an-organization-4)
       - [Return a Summary of Alerts grouped by network and severity](#return-a-summary-of-alerts-grouped-by-network-and-severity-4)
@@ -13408,8 +14139,8 @@ under each resource entry](#returns-tunnel-status-grouped-by-vpc-or-site-with-me
       - [List certificate authorities for an organization](#list-certificate-authorities-for-an-organization)
       - [Import certificate for this organization](#import-certificate-for-this-organization-1)
       - [Update a certificate's description for an organization](#update-a-certificates-description-for-an-organization-1)
-    + [devices](#devices-8)
-      - [Returns details about software updates for networks within an organization.](#returns-details-about-software-updates-for-networks-within-an-organization)
+    + [devices](#devices-9)
+      - [Returns details about software updates for networks within an organization.](#returns-details-about-software-updates-for-networks-within-an-organization-1)
     + [inventory](#inventory-3)
       - [Return inventory devices with additional site, geolocation, software, licensing, lifecycle, and Catalyst Center-specific fields](#return-inventory-devices-with-additional-site-geolocation-software-licensing-lifecycle-and-catalyst-center-specific-fields)
       - [Preview the results and status of an order claim by the secure order id](#preview-the-results-and-status-of-an-order-claim-by-the-secure-order-id-1)
@@ -14606,13 +15337,13 @@ GET _`/organizations/{organizationId}/wireless/clients/overview/byDevice`_
 ## v1.73.0-beta.2
 
 
-- [Added](#added-11)
+- [Added](#added-12)
   * [\[ organizations \]](#-organizations-)
-    + [assurance](#assurance-14)
+    + [assurance](#assurance-15)
       - [Return default RCA content for an Assurance alert type](#return-default-rca-content-for-an-assurance-alert-type)
     + [campusGateway](#campusgateway-5)
       - [Update MCG cluster-network tunnel settings for multiple networks](#update-mcg-cluster-network-tunnel-settings-for-multiple-networks-1)
-- [Changed](#changed-12)
+- [Changed](#changed-13)
   * [\[ devices \]](#-devices-)
     + [liveTools](#livetools-4)
       - [Return a routing table live tool lookup job for a device](#return-a-routing-table-live-tool-lookup-job-for-a-device)
@@ -14624,7 +15355,7 @@ GET _`/organizations/{organizationId}/wireless/clients/overview/byDevice`_
       - [Postpone by 1 week all pending staged upgrade stages for a network](#postpone-by-1-week-all-pending-staged-upgrade-stages-for-a-network)
       - [Rollback a Staged Upgrade Event for a network](#rollback-a-staged-upgrade-event-for-a-network)
   * [\[ organizations \]](#-organizations--1)
-    + [assurance](#assurance-15)
+    + [assurance](#assurance-16)
       - [Returns network server health in organization by server type and by interval.](#returns-network-server-health-in-organization-by-server-type-and-by-interval)
       - [Summarizes wireless connection successes and failures by network.](#summarizes-wireless-connection-successes-and-failures-by-network-1)
       - [Summarizes wireless connection successes and failures by band.](#summarizes-wireless-connection-successes-and-failures-by-band-5)
@@ -14648,15 +15379,15 @@ GET _`/organizations/{organizationId}/wireless/clients/overview/byDevice`_
       - [Provides insights into wireless time to connect experience by network.](#provides-insights-into-wireless-time-to-connect-experience-by-network-1)
     + [campusGateway](#campusgateway-6)
       - [List all the MCG cluster-network tunnel settings](#list-all-the-mcg-cluster-network-tunnel-settings)
-    + [devices](#devices-9)
-      - [Returns details about software updates for networks within an organization.](#returns-details-about-software-updates-for-networks-within-an-organization-1)
+    + [devices](#devices-10)
+      - [Returns details about software updates for networks within an organization.](#returns-details-about-software-updates-for-networks-within-an-organization-2)
     + [routing](#routing-4)
       - [List existing organization-wide VRFs (Virtual Routing and Forwarding).](#list-existing-organization-wide-vrfs-virtual-routing-and-forwarding-1)
       - [Add an organization-wide VRF (Virtual Routing and Forwarding)](#add-an-organization-wide-vrf-virtual-routing-and-forwarding-2)
       - [Update an organization-wide VRF (Virtual Routing and Forwarding)](#update-an-organization-wide-vrf-virtual-routing-and-forwarding-3)
     + [sites](#sites-3)
       - [Lists unified site resources for an organization across Meraki networks and Catalyst Center sites](#lists-unified-site-resources-for-an-organization-across-meraki-networks-and-catalyst-center-sites)
-    + [switch](#switch-15)
+    + [switch](#switch-16)
       - [List the filter lists configured for BGP in the given organization](#list-the-filter-lists-configured-for-bgp-in-the-given-organization)
       - [Create or update a filter list, in addition to its associated rules](#create-or-update-a-filter-list-in-addition-to-its-associated-rules-1)
       - [List the filter list rules configured for BGP in the given organization](#list-the-filter-list-rules-configured-for-bgp-in-the-given-organization)
@@ -15280,12 +16011,12 @@ PUT _`/networks/{networkId}/switch/alternateManagementInterface`_
 ## v1.73.0-beta.1
 
 
-- [Added](#added-12)
+- [Added](#added-13)
   * [\[ administered \]](#-administered-)
     + [organizations](#organizations)
       - [Resolve the authenticated caller admin's permissions across multiple organizations](#resolve-the-authenticated-caller-admins-permissions-across-multiple-organizations)
   * [\[ organizations \]](#-organizations-)
-    + [assurance](#assurance-16)
+    + [assurance](#assurance-17)
       - [Provides insights into wired successful connections experience by network.](#provides-insights-into-wired-successful-connections-experience-by-network)
     + [nac](#nac-6)
       - [Get a CRL, including its revoked serial numbers](#get-a-crl-including-its-revoked-serial-numbers-1)
@@ -15299,12 +16030,12 @@ PUT _`/networks/{networkId}/switch/alternateManagementInterface`_
       - [Create a new building](#create-a-new-building-3)
       - [Delete a building](#delete-a-building)
       - [Update a building](#update-a-building-1)
-- [Changed](#changed-13)
+- [Changed](#changed-14)
   * [\[ administered \]](#-administered--1)
     + [licensing](#licensing-1)
       - [Retrieve the list of purchasable entitlements](#retrieve-the-list-of-purchasable-entitlements)
   * [\[ appliance \]](#-appliance-)
-    + [ssids](#ssids-6)
+    + [ssids](#ssids-7)
       - [Update the attributes of an MX SSID](#update-the-attributes-of-an-mx-ssid-1)
   * [\[ devices \]](#-devices-)
     + [appliance](#appliance-11)
@@ -15316,7 +16047,7 @@ PUT _`/networks/{networkId}/switch/alternateManagementInterface`_
     + [liveTools](#livetools-5)
       - [Enqueue a job to perform a routing table lookup request for a device](#enqueue-a-job-to-perform-a-routing-table-lookup-request-for-a-device)
       - [Return a routing table live tool lookup job for a device](#return-a-routing-table-live-tool-lookup-job-for-a-device-1)
-    + [switch](#switch-16)
+    + [switch](#switch-17)
       - [List the switch ports for a switch](#list-the-switch-ports-for-a-switch)
       - [Return a switch port](#return-a-switch-port)
       - [Update a switch port](#update-a-switch-port)
@@ -15328,15 +16059,15 @@ PUT _`/networks/{networkId}/switch/alternateManagementInterface`_
       - [Returns port configurations for appliances in a given organization](#returns-port-configurations-for-appliances-in-a-given-organization-1)
       - [Return the third party VPN peers for an organization](#return-the-third-party-vpn-peers-for-an-organization-2)
       - [Update the third party VPN peers for an organization](#update-the-third-party-vpn-peers-for-an-organization-2)
-    + [assurance](#assurance-17)
+    + [assurance](#assurance-18)
       - [Returns the most impacted wired experience metrics, including client counts, top failure contributor, and most impacted networks for each metric.](#returns-the-most-impacted-wired-experience-metrics-including-client-counts-top-failure-contributor-and-most-impacted-networks-for-each-metric)
       - [Provides insights into wireless capacity experience by network.](#provides-insights-into-wireless-capacity-experience-by-network-1)
       - [Provides insights into wireless coverage experience by network.](#provides-insights-into-wireless-coverage-experience-by-network-1)
       - [Returns the most impacted wireless experience networks with client counts, impacted experience metrics, and the top failure contributor for each network.](#returns-the-most-impacted-wireless-experience-networks-with-client-counts-impacted-experience-metrics-and-the-top-failure-contributor-for-each-network)
       - [Returns the most impacted wireless experience metrics, including client counts, top failure contributor, and most impacted networks for each metric.](#returns-the-most-impacted-wireless-experience-metrics-including-client-counts-top-failure-contributor-and-most-impacted-networks-for-each-metric)
       - [Provides insights into wireless time to connect experience by network.](#provides-insights-into-wireless-time-to-connect-experience-by-network-2)
-    + [devices](#devices-10)
-      - [Returns details about software updates for networks within an organization.](#returns-details-about-software-updates-for-networks-within-an-organization-2)
+    + [devices](#devices-11)
+      - [Returns details about software updates for networks within an organization.](#returns-details-about-software-updates-for-networks-within-an-organization-3)
     + [nac](#nac-7)
       - [Get all nac authorization policies for this organization](#get-all-nac-authorization-policies-for-this-organization-2)
       - [Create a rule in an authorization policy set of an organization](#create-a-rule-in-an-authorization-policy-set-of-an-organization-3)
@@ -15350,7 +16081,7 @@ PUT _`/networks/{networkId}/switch/alternateManagementInterface`_
       - [List existing organization-wide VRFs (Virtual Routing and Forwarding) overviews.](#list-existing-organization-wide-vrfs-virtual-routing-and-forwarding-overviews-1)
     + [secureConnect](#secureconnect-1)
       - [Creates an export for a provided timestamp interval.](#creates-an-export-for-a-provided-timestamp-interval)
-    + [switch](#switch-17)
+    + [switch](#switch-18)
       - [List the switchports in an organization by switch](#list-the-switchports-in-an-organization-by-switch)
       - [List the autonomous systems configured for BGP in the given organization](#list-the-autonomous-systems-configured-for-bgp-in-the-given-organization)
       - [Create an autonomous system](#create-an-autonomous-system)
@@ -16824,18 +17555,18 @@ PUT _`/networks/{networkId}/wireless/rfProfiles/{rfProfileId}`_
 ## v1.73.0-beta.0
 
 
-- [Added](#added-13)
+- [Added](#added-14)
   * [\[ organizations \]](#-organizations-)
-    + [assurance](#assurance-18)
+    + [assurance](#assurance-19)
       - [Returns the most impacted wired experience metrics, including client counts, top failure contributor, and most impacted networks for each metric.](#returns-the-most-impacted-wired-experience-metrics-including-client-counts-top-failure-contributor-and-most-impacted-networks-for-each-metric-1)
     + [nac](#nac-8)
       - [Retrieve a CRL for an existing CA through Certificate Validation](#retrieve-a-crl-for-an-existing-ca-through-certificate-validation)
-- [Changed](#changed-14)
+- [Changed](#changed-15)
   * [\[ administered \]](#-administered--1)
-    + [assistant](#assistant-8)
+    + [assistant](#assistant-9)
       - [Create a new chat message in an existing user-wide thread.](#create-a-new-chat-message-in-an-existing-user-wide-thread-3)
   * [\[ appliance \]](#-appliance--1)
-    + [devices](#devices-11)
+    + [devices](#devices-12)
       - [Update MX warm spare settings](#update-mx-warm-spare-settings)
       - [Swap MX primary and warm spare appliances](#swap-mx-primary-and-warm-spare-appliances)
     + [staticRoutes](#staticroutes)
@@ -16850,9 +17581,9 @@ PUT _`/networks/{networkId}/wireless/rfProfiles/{rfProfileId}`_
   * [\[ organizations \]](#-organizations--1)
     + [appliance](#appliance-13)
       - [Return MX warm spare settings](#return-mx-warm-spare-settings)
-    + [assistant](#assistant-9)
+    + [assistant](#assistant-10)
       - [Create a new chat message in an existing thread.](#create-a-new-chat-message-in-an-existing-thread-3)
-    + [assurance](#assurance-19)
+    + [assurance](#assurance-20)
       - [Summarizes wireless post connection capacity successes and failures by network.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-network-10)
       - [Summarizes wireless post connection capacity successes and failures by band.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-band-3)
       - [Summarizes wireless post connection capacity successes and failures by network.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-network-11)
@@ -16861,13 +17592,13 @@ PUT _`/networks/{networkId}/wireless/rfProfiles/{rfProfileId}`_
       - [Summarizes wireless post connection capacity successes and failures by device.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-device-3)
       - [Summarizes wireless post connection capacity successes and failures by ssid.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-ssid-3)
       - [Provides insights into wireless capacity experience by network.](#provides-insights-into-wireless-capacity-experience-by-network-2)
-      - [Summarizes wireless coverage successes and failures by network.](#summarizes-wireless-coverage-successes-and-failures-by-network-2)
-      - [Summarizes wireless coverage successes and failures by band.](#summarizes-wireless-coverage-successes-and-failures-by-band-2)
-      - [Summarizes wireless coverage successes and failures by client.](#summarizes-wireless-coverage-successes-and-failures-by-client-2)
-      - [Summarizes wireless coverage successes and failures by client OS.](#summarizes-wireless-coverage-successes-and-failures-by-client-os-2)
-      - [Summarizes wireless coverage successes and failures by client type.](#summarizes-wireless-coverage-successes-and-failures-by-client-type-2)
-      - [Summarizes wireless coverage successes and failures by device.](#summarizes-wireless-coverage-successes-and-failures-by-device-2)
-      - [Summarizes wireless coverage successes and failures by SSID.](#summarizes-wireless-coverage-successes-and-failures-by-ssid-2)
+      - [Summarizes wireless coverage successes and failures by network.](#summarizes-wireless-coverage-successes-and-failures-by-network-3)
+      - [Summarizes wireless coverage successes and failures by band.](#summarizes-wireless-coverage-successes-and-failures-by-band-3)
+      - [Summarizes wireless coverage successes and failures by client.](#summarizes-wireless-coverage-successes-and-failures-by-client-3)
+      - [Summarizes wireless coverage successes and failures by client OS.](#summarizes-wireless-coverage-successes-and-failures-by-client-os-3)
+      - [Summarizes wireless coverage successes and failures by client type.](#summarizes-wireless-coverage-successes-and-failures-by-client-type-3)
+      - [Summarizes wireless coverage successes and failures by device.](#summarizes-wireless-coverage-successes-and-failures-by-device-3)
+      - [Summarizes wireless coverage successes and failures by SSID.](#summarizes-wireless-coverage-successes-and-failures-by-ssid-3)
       - [Provides insights into wireless coverage experience by network.](#provides-insights-into-wireless-coverage-experience-by-network-2)
       - [Provides insights into wireless successful connects experience by network.](#provides-insights-into-wireless-successful-connects-experience-by-network-3)
       - [Provides insights into wireless time to connect experience by network.](#provides-insights-into-wireless-time-to-connect-experience-by-network-3)
@@ -16882,10 +17613,10 @@ PUT _`/networks/{networkId}/wireless/rfProfiles/{rfProfileId}`_
     + [rfProfiles](#rfprofiles-2)
       - [Creates new RF profile for this network](#creates-new-rf-profile-for-this-network-2)
       - [Updates specified RF profile for this network](#updates-specified-rf-profile-for-this-network-2)
-    + [ssids](#ssids-7)
-      - [List the MR SSIDs in a network](#list-the-mr-ssids-in-a-network-1)
-      - [Return a single MR SSID](#return-a-single-mr-ssid-1)
-      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-2)
+    + [ssids](#ssids-8)
+      - [List the MR SSIDs in a network](#list-the-mr-ssids-in-a-network-2)
+      - [Return a single MR SSID](#return-a-single-mr-ssid-2)
+      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-3)
  
 Version **v1.72.0-beta.4** _to_ **v1.73.0-beta.0**
 
@@ -17563,7 +18294,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
 ## v1.72.0-beta.4
 
 
-- [Added](#added-14)
+- [Added](#added-15)
   * [\[ organizations \]](#-organizations-)
     + [appliance](#appliance-14)
       - [Returns MX port profile assignments](#returns-mx-port-profile-assignments)
@@ -17572,9 +18303,9 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
     + [sase](#sase-2)
       - [Detach sites in this organization from Secure Access](#detach-sites-in-this-organization-from-secure-access)
   * [\[ wireless \]](#-wireless-)
-    + [ssids](#ssids-8)
+    + [ssids](#ssids-9)
       - [Update the OWE transition pairs for a network](#update-the-owe-transition-pairs-for-a-network)
-- [Changed](#changed-15)
+- [Changed](#changed-16)
   * [\[ appliance \]](#-appliance--1)
     + [vpn](#vpn-4)
       - [Update a Hub BGP Configuration](#update-a-hub-bgp-configuration-1)
@@ -17598,10 +18329,10 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
       - [List pipelines with operation and status metadata, sorted by pipeline ID](#list-pipelines-with-operation-and-status-metadata-sorted-by-pipeline-id-2)
     + [appliance](#appliance-16)
       - [Returns port configurations for appliances in a given organization](#returns-port-configurations-for-appliances-in-a-given-organization-2)
-    + [assurance](#assurance-20)
+    + [assurance](#assurance-21)
       - [Returns the most impacted wireless experience networks with client counts, impacted experience metrics, and the top failure contributor for each network.](#returns-the-most-impacted-wireless-experience-networks-with-client-counts-impacted-experience-metrics-and-the-top-failure-contributor-for-each-network-1)
       - [Returns the most impacted wireless experience metrics, including client counts, top failure contributor, and most impacted networks for each metric.](#returns-the-most-impacted-wireless-experience-metrics-including-client-counts-top-failure-contributor-and-most-impacted-networks-for-each-metric-1)
-    + [devices](#devices-12)
+    + [devices](#devices-13)
       - [List cellular data management profiles in this organization](#list-cellular-data-management-profiles-in-this-organization-1)
       - [Add a cellular data management profile to this organization](#add-a-cellular-data-management-profile-to-this-organization)
       - [Update a Cellular Data Management Profile](#update-a-cellular-data-management-profile)
@@ -17613,10 +18344,10 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
   * [\[ wireless \]](#-wireless--1)
     + [rfProfiles](#rfprofiles-3)
       - [Updates specified RF profile for this network](#updates-specified-rf-profile-for-this-network-3)
-    + [ssids](#ssids-9)
-      - [List the MR SSIDs in a network](#list-the-mr-ssids-in-a-network-2)
-      - [Return a single MR SSID](#return-a-single-mr-ssid-2)
-      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-3)
+    + [ssids](#ssids-10)
+      - [List the MR SSIDs in a network](#list-the-mr-ssids-in-a-network-3)
+      - [Return a single MR SSID](#return-a-single-mr-ssid-3)
+      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-4)
  
 Version **v1.72.0-beta.3** _to_ **v1.72.0-beta.4**
 
@@ -18108,9 +18839,9 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
 ## v1.72.0-beta.3
 
 
-- [Added](#added-15)
+- [Added](#added-16)
   * [\[ administered \]](#-administered-)
-    + [assistant](#assistant-10)
+    + [assistant](#assistant-11)
       - [Create a synchronous AI assistant chat completion for user-wide threads](#create-a-synchronous-ai-assistant-chat-completion-for-user-wide-threads-3)
       - [List all active user-wide conversation threads for the authenticated user.](#list-all-active-user-wide-conversation-threads-for-the-authenticated-user-2)
       - [Create a user-wide conversation thread for multi-turn AI assistant interactions.](#create-a-user-wide-conversation-thread-for-multi-turn-ai-assistant-interactions-1)
@@ -18128,7 +18859,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
   * [\[ organizations \]](#-organizations-)
     + [appliance](#appliance-17)
       - [List shared MX port RADIUS servers by network](#list-shared-mx-port-radius-servers-by-network)
-    + [assurance](#assurance-21)
+    + [assurance](#assurance-22)
       - [List the alert profiles for this organization](#list-the-alert-profiles-for-this-organization)
       - [Create an alert profile](#create-an-alert-profile-1)
       - [Delete an alert profile for this organization](#delete-an-alert-profile-for-this-organization)
@@ -18137,26 +18868,26 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
       - [List administrator login attempts for the organization (Dashboard Login Attempts)](#list-administrator-login-attempts-for-the-organization-dashboard-login-attempts)
     + [wireless](#wireless-20)
       - [Returns an array of objects, each containing OWE transition pairs for the corresponding network](#returns-an-array-of-objects-each-containing-owe-transition-pairs-for-the-corresponding-network)
-- [Changed](#changed-16)
+- [Changed](#changed-17)
   * [\[ devices \]](#-devices--1)
     + [certificates](#certificates-2)
       - [Revoke a device certificate](#revoke-a-device-certificate)
-    + [switch](#switch-18)
+    + [switch](#switch-19)
       - [List the switch ports for a switch](#list-the-switch-ports-for-a-switch-1)
       - [Return a switch port](#return-a-switch-port-1)
       - [Update a switch port](#update-a-switch-port-1)
   * [\[ organizations \]](#-organizations--1)
-    + [assistant](#assistant-11)
+    + [assistant](#assistant-12)
     + [certificates](#certificates-3)
       - [List certificate authorities for an organization](#list-certificate-authorities-for-an-organization-1)
       - [Trust a newly created certificate authority (transition from untrusted to trusted).](#trust-a-newly-created-certificate-authority-transition-from-untrusted-to-trusted)
       - [Revoke a trusted feature certificate authority.](#revoke-a-trusted-feature-certificate-authority)
-    + [devices](#devices-13)
+    + [devices](#devices-14)
       - [List device certificates for the organization](#list-device-certificates-for-the-organization-1)
-      - [Returns details about software updates for networks within an organization.](#returns-details-about-software-updates-for-networks-within-an-organization-3)
+      - [Returns details about software updates for networks within an organization.](#returns-details-about-software-updates-for-networks-within-an-organization-4)
     + [summary](#summary-1)
       - [List the client and status overview information for the networks in an organization](#list-the-client-and-status-overview-information-for-the-networks-in-an-organization)
-    + [switch](#switch-19)
+    + [switch](#switch-20)
       - [List switch templates running IOS XE Catalyst firmware.](#list-switch-templates-running-ios-xe-catalyst-firmware)
       - [Clone existing switch templates into a destination template network.](#clone-existing-switch-templates-into-a-destination-template-network)
   * [\[ sm \]](#-sm--1)
@@ -18767,9 +19498,9 @@ GET _`/networks/{networkId}/sm/profiles`_
 ## v1.72.0-beta.2
 
 
-- [Changed](#changed-17)
+- [Changed](#changed-18)
   * [\[ organizations \]](#-organizations--1)
-    + [assistant](#assistant-12)
+    + [assistant](#assistant-13)
       - [List the AI assistant's available capabilities and agents for this organization.](#list-the-ai-assistants-available-capabilities-and-agents-for-this-organization-1)
       - [Create a synchronous AI assistant chat completion](#create-a-synchronous-ai-assistant-chat-completion-3)
       - [List all active conversation threads for the authenticated user.](#list-all-active-conversation-threads-for-the-authenticated-user-2)
@@ -18784,7 +19515,7 @@ GET _`/networks/{networkId}/sm/profiles`_
       - [Return a single artifact with its full content.](#return-a-single-artifact-with-its-full-content-1)
       - [Return all feedback entries previously submitted for a specific message in a thread.](#return-all-feedback-entries-previously-submitted-for-a-specific-message-in-a-thread-1)
       - [Submit or replace feedback for a specific assistant message.](#submit-or-replace-feedback-for-a-specific-assistant-message)
-    + [assurance](#assurance-22)
+    + [assurance](#assurance-23)
       - [Summarizes wireless post connection capacity successes and failures by band.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-band-4)
       - [Summarizes wireless post connection capacity successes and failures by network.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-network-13)
       - [Summarizes wireless post connection capacity successes and failures by client OS and driver version.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-client-os-and-driver-version-4)
@@ -18795,7 +19526,7 @@ GET _`/networks/{networkId}/sm/profiles`_
       - [Provides insights into wireless coverage experience by network.](#provides-insights-into-wireless-coverage-experience-by-network-3)
       - [Provides insights into wireless successful connects experience by network.](#provides-insights-into-wireless-successful-connects-experience-by-network-4)
       - [Provides insights into wireless time to connect experience by network.](#provides-insights-into-wireless-time-to-connect-experience-by-network-4)
-    + [devices](#devices-14)
+    + [devices](#devices-15)
       - [Retrieves packet capture analysis result for a specific packet capture task.](#retrieves-packet-capture-analysis-result-for-a-specific-packet-capture-task)
     + [nac](#nac-10)
       - [Get all nac authorization policies for this organization](#get-all-nac-authorization-policies-for-this-organization-3)
@@ -18809,7 +19540,7 @@ GET _`/networks/{networkId}/sm/profiles`_
     + [dscpTaggingOptions](#dscptaggingoptions)
       - [Returns the available DSCP tagging options for your traffic shaping rules.](#returns-the-available-dscp-tagging-options-for-your-traffic-shaping-rules)
   * [\[ wireless \]](#-wireless--1)
-    + [ssids](#ssids-10)
+    + [ssids](#ssids-11)
       - [List the device type group policies for the SSID](#list-the-device-type-group-policies-for-the-ssid)
       - [Update the device type group policies for the SSID](#update-the-device-type-group-policies-for-the-ssid)
  
@@ -19299,11 +20030,11 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/deviceTypeGroupPolicies`_
 ## v1.72.0-beta.1
 
 
-- [Added](#added-16)
+- [Added](#added-17)
   * [\[ organizations \]](#-organizations-)
     + [policies](#policies-4)
       - [Commit staged Organization-Wide Policy Ruleset Assignments](#commit-staged-organization-wide-policy-ruleset-assignments-2)
-- [Changed](#changed-18)
+- [Changed](#changed-19)
   * [\[ devices \]](#-devices--1)
     + [liveTools](#livetools-7)
       - [Return an ARP table live tool job.](#return-an-arp-table-live-tool-job-4)
@@ -19311,10 +20042,10 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/deviceTypeGroupPolicies`_
       - [Return a MAC table live tool job.](#return-a-mac-table-live-tool-job)
       - [Enqueue a job to perform a routing table request for the device](#enqueue-a-job-to-perform-a-routing-table-request-for-the-device-1)
       - [Return an routing table live tool job.](#return-an-routing-table-live-tool-job-1)
-    + [switch](#switch-20)
+    + [switch](#switch-21)
       - [Return the status for all the ports of a switch](#return-the-status-for-all-the-ports-of-a-switch)
   * [\[ organizations \]](#-organizations--1)
-    + [assurance](#assurance-23)
+    + [assurance](#assurance-24)
       - [Summarizes wireless post connection capacity successes and failures by network.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-network-15)
       - [Summarizes wireless post connection capacity successes and failures by band.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-band-5)
       - [Summarizes wireless post connection capacity successes and failures by network.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-network-16)
@@ -19322,13 +20053,13 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/deviceTypeGroupPolicies`_
       - [Summarizes wireless post connection capacity successes and failures by network.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-network-17)
       - [Summarizes wireless post connection capacity successes and failures by device.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-device-5)
       - [Summarizes wireless post connection capacity successes and failures by ssid.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-ssid-5)
-      - [Summarizes wireless coverage successes and failures by network.](#summarizes-wireless-coverage-successes-and-failures-by-network-3)
-      - [Summarizes wireless coverage successes and failures by band.](#summarizes-wireless-coverage-successes-and-failures-by-band-3)
-      - [Summarizes wireless coverage successes and failures by client.](#summarizes-wireless-coverage-successes-and-failures-by-client-3)
-      - [Summarizes wireless coverage successes and failures by client OS.](#summarizes-wireless-coverage-successes-and-failures-by-client-os-3)
-      - [Summarizes wireless coverage successes and failures by client type.](#summarizes-wireless-coverage-successes-and-failures-by-client-type-3)
-      - [Summarizes wireless coverage successes and failures by device.](#summarizes-wireless-coverage-successes-and-failures-by-device-3)
-      - [Summarizes wireless coverage successes and failures by SSID.](#summarizes-wireless-coverage-successes-and-failures-by-ssid-3)
+      - [Summarizes wireless coverage successes and failures by network.](#summarizes-wireless-coverage-successes-and-failures-by-network-4)
+      - [Summarizes wireless coverage successes and failures by band.](#summarizes-wireless-coverage-successes-and-failures-by-band-4)
+      - [Summarizes wireless coverage successes and failures by client.](#summarizes-wireless-coverage-successes-and-failures-by-client-4)
+      - [Summarizes wireless coverage successes and failures by client OS.](#summarizes-wireless-coverage-successes-and-failures-by-client-os-4)
+      - [Summarizes wireless coverage successes and failures by client type.](#summarizes-wireless-coverage-successes-and-failures-by-client-type-4)
+      - [Summarizes wireless coverage successes and failures by device.](#summarizes-wireless-coverage-successes-and-failures-by-device-4)
+      - [Summarizes wireless coverage successes and failures by SSID.](#summarizes-wireless-coverage-successes-and-failures-by-ssid-4)
       - [Summarizes wireless connection successes and failures by client OS.](#summarizes-wireless-connection-successes-and-failures-by-client-os-7)
       - [Summarizes wireless connection successes and failures by client OS.](#summarizes-wireless-connection-successes-and-failures-by-client-os-8)
     + [compute](#compute-1)
@@ -19336,7 +20067,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/deviceTypeGroupPolicies`_
       - [Add Application Deployment agents for a list of hosts](#add-application-deployment-agents-for-a-list-of-hosts-1)
       - [Update a Deployment agent configuration](#update-a-deployment-agent-configuration)
       - [Retrieves a list of compute hosts eligible for application deployment within a given organization, filtered by the specified application developer and application name, with optional network ID filtering.](#retrieves-a-list-of-compute-hosts-eligible-for-application-deployment-within-a-given-organization-filtered-by-the-specified-application-developer-and-application-name-with-optional-network-id-filtering)
-    + [devices](#devices-15)
+    + [devices](#devices-16)
       - [List topology interfaces in an organization, including layer 2 and layer 3 metadata when available.](#list-topology-interfaces-in-an-organization-including-layer-2-and-layer-3-metadata-when-available)
     + [nac](#nac-11)
       - [List the NAC Sessions for this organization](#list-the-nac-sessions-for-this-organization-2)
@@ -19351,7 +20082,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/deviceTypeGroupPolicies`_
       - [Delete SSE Connectors by ID](#delete-sse-connectors-by-id)
       - [Attach sites in this organization to Secure Access](#attach-sites-in-this-organization-to-secure-access-1)
       - [Detach sites in this organization from Secure Access](#detach-sites-in-this-organization-from-secure-access-1)
-    + [switch](#switch-21)
+    + [switch](#switch-22)
       - [List the switchports in an organization](#list-the-switchports-in-an-organization)
     + [wireless](#wireless-22)
       - [Show the by-network RF Health score overview information for the organization in the given interval](#show-the-by-network-rf-health-score-overview-information-for-the-organization-in-the-given-interval)
@@ -19362,10 +20093,10 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/deviceTypeGroupPolicies`_
       - [Return an HTTP server for a network](#return-an-http-server-for-a-network)
       - [Update an HTTP server](#update-an-http-server)
   * [\[ wireless \]](#-wireless--1)
-    + [ssids](#ssids-11)
-      - [List the MR SSIDs in a network](#list-the-mr-ssids-in-a-network-3)
-      - [Return a single MR SSID](#return-a-single-mr-ssid-3)
-      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-4)
+    + [ssids](#ssids-12)
+      - [List the MR SSIDs in a network](#list-the-mr-ssids-in-a-network-4)
+      - [Return a single MR SSID](#return-a-single-mr-ssid-4)
+      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-5)
  
 Version **v1.72.0-beta.0** _to_ **v1.72.0-beta.1**
 
@@ -20120,23 +20851,23 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
 ## v1.72.0-beta.0
 
 
-- [Added](#added-17)
+- [Added](#added-18)
   * [\[ organizations \]](#-organizations-)
     + [appliance](#appliance-18)
       - [Retrieve the HTTPS Inspection state for all security appliances in an organization.](#retrieve-the-https-inspection-state-for-all-security-appliances-in-an-organization-1)
       - [Upload an HTTPS Inspection certificate to MX devices in the same organization](#upload-an-https-inspection-certificate-to-mx-devices-in-the-same-organization-1)
-    + [assurance](#assurance-24)
-      - [Summarizes wired connection successes and failures by server.](#summarizes-wired-connection-successes-and-failures-by-server-1)
-    + [devices](#devices-16)
+    + [assurance](#assurance-25)
+      - [Summarizes wired connection successes and failures by server.](#summarizes-wired-connection-successes-and-failures-by-server-2)
+    + [devices](#devices-17)
       - [List the available software upgrade versions for an organization.](#list-the-available-software-upgrade-versions-for-an-organization)
-      - [Provide changelogs for specified versions or, if unspecified, for all versions in the organization, including reference to the last and next versions.](#provide-changelogs-for-specified-versions-or-if-unspecified-for-all-versions-in-the-organization-including-reference-to-the-last-and-next-versions)
-- [Changed](#changed-19)
+      - [Provide changelogs for specified versions or, if unspecified, for all versions in the organization, including reference to the last and next versions.](#provide-changelogs-for-specified-versions-or-if-unspecified-for-all-versions-in-the-organization-including-reference-to-the-last-and-next-versions-1)
+- [Changed](#changed-20)
   * [\[ camera \]](#-camera--1)
     + [qualityRetentionProfiles](#qualityretentionprofiles-1)
       - [Creates new quality retention profile for this network.](#creates-new-quality-retention-profile-for-this-network-1)
       - [Update an existing quality retention profile for this network.](#update-an-existing-quality-retention-profile-for-this-network-1)
   * [\[ organizations \]](#-organizations--1)
-    + [assurance](#assurance-25)
+    + [assurance](#assurance-26)
       - [Return all health alerts for an organization](#return-all-health-alerts-for-an-organization-5)
       - [Return overview of active health alerts for an organization](#return-overview-of-active-health-alerts-for-an-organization-5)
       - [Return a Summary of Alerts grouped by network and severity](#return-a-summary-of-alerts-grouped-by-network-and-severity-5)
@@ -20168,7 +20899,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
       - [Get the details of campus gateway clusters](#get-the-details-of-campus-gateway-clusters)
       - [List SSIDs tunneling through Campus Gateway clusters](#list-ssids-tunneling-through-campus-gateway-clusters)
       - [List the details of APs tunneling through the Campus Gateway clusters](#list-the-details-of-aps-tunneling-through-the-campus-gateway-clusters-1)
-    + [devices](#devices-17)
+    + [devices](#devices-18)
       - [List the Opportunistic Pcap settings of an organization by network](#list-the-opportunistic-pcap-settings-of-an-organization-by-network)
     + [sase](#sase-6)
   * [\[ syslogServers \]](#-syslogservers--1)
@@ -20828,7 +21559,7 @@ PUT _`/networks/{networkId}/wireless/opportunisticPcap`_
 ## v1.71.0-beta.3
 
 
-- [Added](#added-18)
+- [Added](#added-19)
   * [\[ organizations \]](#-organizations-)
     + [appliance](#appliance-19)
       - [List the intrusion policies configured for an organization along with base policies.](#list-the-intrusion-policies-configured-for-an-organization-along-with-base-policies)
@@ -20855,7 +21586,7 @@ PUT _`/networks/{networkId}/wireless/opportunisticPcap`_
       - [Delete a Application Deployment agent from the host](#delete-a-application-deployment-agent-from-the-host)
       - [Update a Deployment agent configuration](#update-a-deployment-agent-configuration-1)
       - [Retrieves a list of compute hosts eligible for application deployment within a given organization, filtered by the specified application developer and application name, with optional network ID filtering.](#retrieves-a-list-of-compute-hosts-eligible-for-application-deployment-within-a-given-organization-filtered-by-the-specified-application-developer-and-application-name-with-optional-network-id-filtering-1)
-- [Changed](#changed-20)
+- [Changed](#changed-21)
   * [\[ administered \]](#-administered--1)
     + [licensing](#licensing-2)
       - [Batch change networks to their desired feature tier for specified product types](#batch-change-networks-to-their-desired-feature-tier-for-specified-product-types)
@@ -20866,7 +21597,7 @@ PUT _`/networks/{networkId}/wireless/opportunisticPcap`_
   * [\[ appliance \]](#-appliance--1)
     + [connectivityMonitoringDestinations](#connectivitymonitoringdestinations)
       - [Update the connectivity testing destinations for an MX network](#update-the-connectivity-testing-destinations-for-an-mx-network)
-    + [devices](#devices-18)
+    + [devices](#devices-19)
       - [Update MX warm spare settings](#update-mx-warm-spare-settings-1)
       - [Swap MX primary and warm spare appliances](#swap-mx-primary-and-warm-spare-appliances-1)
     + [interfaces](#interfaces-3)
@@ -20932,7 +21663,7 @@ PUT _`/networks/{networkId}/wireless/opportunisticPcap`_
     + [managementInterface](#managementinterface)
       - [Return the management interface settings for a device](#return-the-management-interface-settings-for-a-device)
       - [Update the management interface settings for a device](#update-the-management-interface-settings-for-a-device)
-    + [switch](#switch-22)
+    + [switch](#switch-23)
       - [Update a switch port](#update-a-switch-port-2)
       - [List layer 3 interfaces for a switch](#list-layer-3-interfaces-for-a-switch-2)
       - [Create a layer 3 interface for a switch](#create-a-layer-3-interface-for-a-switch-3)
@@ -20944,7 +21675,7 @@ PUT _`/networks/{networkId}/wireless/opportunisticPcap`_
       - [Update 2.4 GHz, 5 GHz, and 6 GHz radio settings (channel, channel width, power, and enable/disable) that override RF profiles.](#update-24-ghz-5-ghz-and-6-ghz-radio-settings-channel-channel-width-power-and-enabledisable-that-override-rf-profiles-1)
       - [Update 2.4 GHz and 5 GHz radio settings (channel, channel width, power) that override RF profiles](#update-24-ghz-and-5-ghz-radio-settings-channel-channel-width-power-that-override-rf-profiles)
   * [\[ floorPlans \]](#-floorplans--1)
-    + [devices](#devices-19)
+    + [devices](#devices-20)
       - [Update floorplan assignments for a batch of devices](#update-floorplan-assignments-for-a-batch-of-devices)
   * [\[ groupPolicies \]](#-grouppolicies--1)
     + [general](#general-8)
@@ -20976,11 +21707,11 @@ PUT _`/networks/{networkId}/wireless/opportunisticPcap`_
       - [List the VLANs for an Organization](#list-the-vlans-for-an-organization-1)
       - [Return the third party VPN peers for an organization](#return-the-third-party-vpn-peers-for-an-organization-3)
       - [Update the third party VPN peers for an organization](#update-the-third-party-vpn-peers-for-an-organization-3)
-    + [assistant](#assistant-13)
+    + [assistant](#assistant-14)
       - [List all active conversation threads for the authenticated user.](#list-all-active-conversation-threads-for-the-authenticated-user-3)
       - [List messages in a conversation thread.](#list-messages-in-a-conversation-thread-3)
       - [Return a single artifact with its full content.](#return-a-single-artifact-with-its-full-content-2)
-    + [assurance](#assurance-26)
+    + [assurance](#assurance-27)
       - [Return all health alerts for an organization](#return-all-health-alerts-for-an-organization-6)
       - [Return overview of active health alerts for an organization](#return-overview-of-active-health-alerts-for-an-organization-6)
       - [Return a Summary of Alerts grouped by network and severity](#return-a-summary-of-alerts-grouped-by-network-and-severity-6)
@@ -20993,7 +21724,7 @@ PUT _`/networks/{networkId}/wireless/opportunisticPcap`_
       - [Summarizes wireless post connection capacity successes and failures by device.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-device-6)
       - [Summarizes wireless post connection capacity successes and failures by ssid.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-ssid-6)
       - [Provides insights into wireless capacity experience by network.](#provides-insights-into-wireless-capacity-experience-by-network-5)
-      - [Summarizes wireless coverage successes and failures by client OS.](#summarizes-wireless-coverage-successes-and-failures-by-client-os-4)
+      - [Summarizes wireless coverage successes and failures by client OS.](#summarizes-wireless-coverage-successes-and-failures-by-client-os-5)
       - [Provides insights into wireless coverage experience by network.](#provides-insights-into-wireless-coverage-experience-by-network-5)
       - [Summarizes wireless connection successes and failures by client OS.](#summarizes-wireless-connection-successes-and-failures-by-client-os-11)
       - [Provides insights into wireless successful connects experience by network.](#provides-insights-into-wireless-successful-connects-experience-by-network-6)
@@ -21009,13 +21740,13 @@ PUT _`/networks/{networkId}/wireless/opportunisticPcap`_
       - [Revoke a trusted feature certificate authority.](#revoke-a-trusted-feature-certificate-authority-1)
     + [configTemplates](#configtemplates-2)
       - [Update a switch template port](#update-a-switch-template-port-1)
-    + [devices](#devices-20)
+    + [devices](#devices-21)
       - [List devices eligible for Cellular Data Management profile assignment in this organization](#list-devices-eligible-for-cellular-data-management-profile-assignment-in-this-organization)
       - [List the latest cellular geolocation telemetry for devices in an organization](#list-the-latest-cellular-geolocation-telemetry-for-devices-in-an-organization)
       - [List the latest cellular tower information for devices in an organization](#list-the-latest-cellular-tower-information-for-devices-in-an-organization)
       - [List device certificates for the organization](#list-device-certificates-for-the-organization-2)
       - [Retrieve device migration statuses in an organization](#retrieve-device-migration-statuses-in-an-organization)
-      - [Returns details about software updates for networks within an organization.](#returns-details-about-software-updates-for-networks-within-an-organization-4)
+      - [Returns details about software updates for networks within an organization.](#returns-details-about-software-updates-for-networks-within-an-organization-5)
       - [List topology interfaces in an organization, including layer 2 and layer 3 metadata when available.](#list-topology-interfaces-in-an-organization-including-layer-2-and-layer-3-metadata-when-available-1)
       - [List layer 2 topology links originating from devices in an organization.](#list-layer-2-topology-links-originating-from-devices-in-an-organization-1)
       - [List topology nodes discovered by LLDP/CDP from devices in an organization, including reported metadata when available.](#list-topology-nodes-discovered-by-lldpcdp-from-devices-in-an-organization-including-reported-metadata-when-available)
@@ -21032,7 +21763,7 @@ PUT _`/networks/{networkId}/wireless/opportunisticPcap`_
     + [sensor](#sensor-1)
       - [Return a list of sensor alert events](#return-a-list-of-sensor-alert-events)
       - [Return the latest available reading for each metric from each sensor, sorted by sensor serial](#return-the-latest-available-reading-for-each-metric-from-each-sensor-sorted-by-sensor-serial)
-    + [switch](#switch-23)
+    + [switch](#switch-24)
       - [List the switchports in an organization by switch](#list-the-switchports-in-an-organization-by-switch-1)
       - [Create a port profile in an organization](#create-a-port-profile-in-an-organization-2)
       - [Batch assign or unassign port profiles to switch ports](#batch-assign-or-unassign-port-profiles-to-switch-ports)
@@ -21094,10 +21825,10 @@ PUT _`/networks/{networkId}/wireless/opportunisticPcap`_
       - [Creates new RF profile for this network](#creates-new-rf-profile-for-this-network-3)
       - [Return a RF profile](#return-a-rf-profile-2)
       - [Updates specified RF profile for this network](#updates-specified-rf-profile-for-this-network-4)
-    + [ssids](#ssids-12)
-      - [List the MR SSIDs in a network](#list-the-mr-ssids-in-a-network-4)
-      - [Return a single MR SSID](#return-a-single-mr-ssid-4)
-      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-5)
+    + [ssids](#ssids-13)
+      - [List the MR SSIDs in a network](#list-the-mr-ssids-in-a-network-5)
+      - [Return a single MR SSID](#return-a-single-mr-ssid-5)
+      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-6)
       - [Modify the splash page settings for the given SSID](#modify-the-splash-page-settings-for-the-given-ssid)
       - [Display the traffic shaping settings for a SSID on an MR network](#display-the-traffic-shaping-settings-for-a-ssid-on-an-mr-network)
       - [Update the traffic shaping rules for an SSID on an MR network.](#update-the-traffic-shaping-rules-for-an-ssid-on-an-mr-network)
@@ -24713,14 +25444,14 @@ PUT _`/networks/{networkId}/wireless/zigbee`_
 ## v1.71.0-beta.2
 
 
-- [Added](#added-19)
+- [Added](#added-20)
   * [\[ devices \]](#-devices-)
     + [certificates](#certificates-5)
       - [Revoke a device certificate](#revoke-a-device-certificate-1)
   * [\[ organizations \]](#-organizations-)
-    + [assistant](#assistant-14)
+    + [assistant](#assistant-15)
       - [Get query limits for the AI assistant for this organization.](#get-query-limits-for-the-ai-assistant-for-this-organization)
-    + [assurance](#assurance-27)
+    + [assurance](#assurance-28)
       - [Returns the most impacted wireless experience metrics and the top failure contributor for each metric/network pair.](#returns-the-most-impacted-wireless-experience-metrics-and-the-top-failure-contributor-for-each-metricnetwork-pair)
     + [certificates](#certificates-6)
       - [Delete a certificate authority](#delete-a-certificate-authority-1)
@@ -24730,9 +25461,9 @@ PUT _`/networks/{networkId}/wireless/zigbee`_
       - [Return the status and result of a certificate authority job.](#return-the-status-and-result-of-a-certificate-authority-job-1)
       - [Revoke a trusted feature certificate authority.](#revoke-a-trusted-feature-certificate-authority-2)
       - [Return full certificate revocation lists (CRLs) for the organization's certificate authorities](#return-full-certificate-revocation-lists-crls-for-the-organizations-certificate-authorities)
-    + [devices](#devices-21)
+    + [devices](#devices-22)
       - [List device certificates for the organization](#list-device-certificates-for-the-organization-3)
-- [Changed](#changed-21)
+- [Changed](#changed-22)
   * [\[ appliance \]](#-appliance--1)
     + [interfaces](#interfaces-4)
       - [Create wired L3 interface](#create-wired-l3-interface-3)
@@ -24754,15 +25485,15 @@ PUT _`/networks/{networkId}/wireless/zigbee`_
     + [appliance](#appliance-23)
       - [List L3 interfaces across networks for the organization](#list-l3-interfaces-across-networks-for-the-organization-2)
       - [Returns port configurations for appliances in a given organization](#returns-port-configurations-for-appliances-in-a-given-organization-4)
-    + [assistant](#assistant-15)
-    + [assurance](#assurance-28)
+    + [assistant](#assistant-16)
+    + [assurance](#assurance-29)
       - [Return all health alerts for an organization](#return-all-health-alerts-for-an-organization-7)
       - [Return overview of active health alerts for an organization](#return-overview-of-active-health-alerts-for-an-organization-7)
       - [Return a Summary of Alerts grouped by network and severity](#return-a-summary-of-alerts-grouped-by-network-and-severity-7)
       - [Return a Summary of Alerts grouped by type and severity](#return-a-summary-of-alerts-grouped-by-type-and-severity-7)
       - [Returns historical health alert overviews](#returns-historical-health-alert-overviews-7)
       - [Summarizes wireless post connection capacity successes and failures by client OS and driver version.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-client-os-and-driver-version-7)
-      - [Summarizes wireless coverage successes and failures by client OS.](#summarizes-wireless-coverage-successes-and-failures-by-client-os-5)
+      - [Summarizes wireless coverage successes and failures by client OS.](#summarizes-wireless-coverage-successes-and-failures-by-client-os-6)
       - [Summarizes wireless connection successes and failures by client OS.](#summarizes-wireless-connection-successes-and-failures-by-client-os-13)
       - [Summarizes wireless time to connect metrics by client.](#summarizes-wireless-time-to-connect-metrics-by-client-4)
       - [Summarizes wireless connection successes and failures by client OS.](#summarizes-wireless-connection-successes-and-failures-by-client-os-14)
@@ -24772,7 +25503,7 @@ PUT _`/networks/{networkId}/wireless/zigbee`_
       - [Creates a new Policy Object](#creates-a-new-policy-object)
       - [Shows details of a Policy Object.](#shows-details-of-a-policy-object)
       - [Updates a Policy Object](#updates-a-policy-object)
-    + [switch](#switch-24)
+    + [switch](#switch-25)
       - [List the switchports in an organization by switch](#list-the-switchports-in-an-organization-by-switch-2)
       - [Create and update listen ranges, update peers' enabled flag, and delete peer groups for a BGP router](#create-and-update-listen-ranges-update-peers-enabled-flag-and-delete-peer-groups-for-a-bgp-router-3)
     + [webhooks](#webhooks-1)
@@ -24786,10 +25517,10 @@ PUT _`/networks/{networkId}/wireless/zigbee`_
       - [Creates new RF profile for this network](#creates-new-rf-profile-for-this-network-4)
       - [Return a RF profile](#return-a-rf-profile-3)
       - [Updates specified RF profile for this network](#updates-specified-rf-profile-for-this-network-5)
-    + [ssids](#ssids-13)
-      - [List the MR SSIDs in a network](#list-the-mr-ssids-in-a-network-5)
-      - [Return a single MR SSID](#return-a-single-mr-ssid-5)
-      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-6)
+    + [ssids](#ssids-14)
+      - [List the MR SSIDs in a network](#list-the-mr-ssids-in-a-network-6)
+      - [Return a single MR SSID](#return-a-single-mr-ssid-6)
+      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-7)
  
 Version **v1.71.0-beta.1** _to_ **v1.71.0-beta.2**
 
@@ -25893,7 +26624,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
 ## v1.71.0-beta.1
 
 
-- [Changed](#changed-22)
+- [Changed](#changed-23)
   * [\[ devices \]](#-devices--1)
     + [appliance](#appliance-24)
       - [Update configurations for an appliance's specified port](#update-configurations-for-an-appliances-specified-port-12)
@@ -25903,16 +26634,16 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
       - [Retrieves pipeline overviews with aggregated job status counts](#retrieves-pipeline-overviews-with-aggregated-job-status-counts-2)
     + [appliance](#appliance-25)
       - [Returns port configurations for appliances in a given organization](#returns-port-configurations-for-appliances-in-a-given-organization-5)
-    + [assistant](#assistant-16)
+    + [assistant](#assistant-17)
       - [Create a chat completion with the AI assistant](#create-a-chat-completion-with-the-ai-assistant)
-    + [assurance](#assurance-29)
+    + [assurance](#assurance-30)
       - [Return all health alerts for an organization](#return-all-health-alerts-for-an-organization-8)
       - [Return overview of active health alerts for an organization](#return-overview-of-active-health-alerts-for-an-organization-8)
       - [Return a Summary of Alerts grouped by network and severity](#return-a-summary-of-alerts-grouped-by-network-and-severity-8)
       - [Return a Summary of Alerts grouped by type and severity](#return-a-summary-of-alerts-grouped-by-type-and-severity-8)
       - [Returns historical health alert overviews](#returns-historical-health-alert-overviews-8)
     + [sase](#sase-8)
-    + [switch](#switch-25)
+    + [switch](#switch-26)
       - [Create a port profile in an organization](#create-a-port-profile-in-an-organization-3)
       - [List the prefix list rules configured for BGP in the given organization](#list-the-prefix-list-rules-configured-for-bgp-in-the-given-organization-2)
       - [List the BGP peer groups configured in the given organization](#list-the-bgp-peer-groups-configured-in-the-given-organization-2)
@@ -26261,13 +26992,13 @@ POST _`/networks/{networkId}/switch/ports/profiles`_
 ## v1.71.0-beta.0
 
 
-- [Added](#added-20)
+- [Added](#added-21)
   * [\[ devices \]](#-devices-)
     + [liveTools](#livetools-9)
       - [Enqueues a live tool job that retrieves details about a device's overall power usage](#enqueues-a-live-tool-job-that-retrieves-details-about-a-devices-overall-power-usage)
       - [Retrieve the status and results of a previously created live tool job fetching details about a device's overall power usage.](#retrieve-the-status-and-results-of-a-previously-created-live-tool-job-fetching-details-about-a-devices-overall-power-usage)
   * [\[ organizations \]](#-organizations-)
-    + [assistant](#assistant-17)
+    + [assistant](#assistant-18)
       - [List the AI assistant's available capabilities and agents for this organization.](#list-the-ai-assistants-available-capabilities-and-agents-for-this-organization-2)
       - [Create a chat completion with the AI assistant](#create-a-chat-completion-with-the-ai-assistant-1)
       - [List all active conversation threads for the authenticated user.](#list-all-active-conversation-threads-for-the-authenticated-user-4)
@@ -26283,9 +27014,9 @@ POST _`/networks/{networkId}/switch/ports/profiles`_
       - [Return all feedback entries previously submitted for a specific message in a thread.](#return-all-feedback-entries-previously-submitted-for-a-specific-message-in-a-thread-2)
       - [Submit or replace feedback for a specific assistant message.](#submit-or-replace-feedback-for-a-specific-assistant-message-1)
       - [Get query limits for the AI assistant for this organization.](#get-query-limits-for-the-ai-assistant-for-this-organization-1)
-    + [assurance](#assurance-30)
+    + [assurance](#assurance-31)
       - [Returns the most impacted wireless experience networks and the top failure contributor for each network.](#returns-the-most-impacted-wireless-experience-networks-and-the-top-failure-contributor-for-each-network)
-- [Changed](#changed-23)
+- [Changed](#changed-24)
   * [\[ devices \]](#-devices--1)
     + [appliance](#appliance-26)
       - [Update configurations for an appliance's specified port](#update-configurations-for-an-appliances-specified-port-14)
@@ -26303,7 +27034,7 @@ POST _`/networks/{networkId}/switch/ports/profiles`_
       - [Retrieves pipeline overviews with aggregated job status counts](#retrieves-pipeline-overviews-with-aggregated-job-status-counts-3)
     + [appliance](#appliance-27)
       - [Returns port configurations for appliances in a given organization](#returns-port-configurations-for-appliances-in-a-given-organization-6)
-    + [assurance](#assurance-31)
+    + [assurance](#assurance-32)
       - [Return combined wireless and wired connected client counts over time for a network.](#return-combined-wireless-and-wired-connected-client-counts-over-time-for-a-network-1)
       - [Summarizes wireless post connection capacity successes and failures by band.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-band-7)
       - [Summarizes wireless post connection capacity successes and failures by device.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-device-7)
@@ -26322,7 +27053,7 @@ POST _`/networks/{networkId}/switch/ports/profiles`_
     + [loginSecurity](#loginsecurity)
       - [Returns the login security settings for an organization.](#returns-the-login-security-settings-for-an-organization)
       - [Update the login security settings for an organization](#update-the-login-security-settings-for-an-organization)
-    + [switch](#switch-26)
+    + [switch](#switch-27)
       - [List the filter list rules configured for BGP in the given organization](#list-the-filter-list-rules-configured-for-bgp-in-the-given-organization-2)
       - [Create a BGP router, in addition to an associated address family, address family prefixes, and address family profile](#create-a-bgp-router-in-addition-to-an-associated-address-family-address-family-prefixes-and-address-family-profile-6)
       - [List all BGP deployment information for routers configured in a given organization, including all address families](#list-all-bgp-deployment-information-for-routers-configured-in-a-given-organization-including-all-address-families-4)
@@ -27113,7 +27844,7 @@ GET _`/organizations/{organizationId}/switch/routing/bgp/routers/deployments`_
 ## v1.70.0-beta.3
 
 
-- [Added](#added-21)
+- [Added](#added-22)
   * [\[ appliance \]](#-appliance-)
     + [umbrella](#umbrella-2)
       - [Specify one or more domain names to be excluded from being routed to Cisco Umbrella.](#specify-one-or-more-domain-names-to-be-excluded-from-being-routed-to-cisco-umbrella)
@@ -27127,7 +27858,7 @@ GET _`/organizations/{organizationId}/switch/routing/bgp/routers/deployments`_
       - [Returns packet counter overviews for all interfaces on Secure Routers in the organization, including totals and average rates by packet type over the requested timespan.](#returns-packet-counter-overviews-for-all-interfaces-on-secure-routers-in-the-organization-including-totals-and-average-rates-by-packet-type-over-the-requested-timespan-1)
     + [automate](#automate)
       - [Generate a single use short lived code that can be used to retrieve the identity of the current user in the organization.](#generate-a-single-use-short-lived-code-that-can-be-used-to-retrieve-the-identity-of-the-current-user-in-the-organization)
-- [Changed](#changed-24)
+- [Changed](#changed-25)
   * [\[ appliance \]](#-appliance--1)
     + [ports](#ports-6)
       - [List per-port VLAN settings for all ports of a secure router or security appliance.](#list-per-port-vlan-settings-for-all-ports-of-a-secure-router-or-security-appliance-1)
@@ -27145,7 +27876,7 @@ GET _`/organizations/{organizationId}/switch/routing/bgp/routers/deployments`_
       - [Return the site-to-site VPN settings of a network](#return-the-site-to-site-vpn-settings-of-a-network-2)
       - [Update the site-to-site VPN settings of a network](#update-the-site-to-site-vpn-settings-of-a-network-2)
   * [\[ campusGateway \]](#-campusgateway--1)
-    + [ssids](#ssids-14)
+    + [ssids](#ssids-15)
       - [Update the mDNS gateway settings and rules for a SSID and cluster](#update-the-mdns-gateway-settings-and-rules-for-a-ssid-and-cluster-1)
   * [\[ devices \]](#-devices--1)
     + [liveTools](#livetools-12)
@@ -27154,11 +27885,11 @@ GET _`/organizations/{organizationId}/switch/routing/bgp/routers/deployments`_
       - [Retrieves pipeline overviews with aggregated job status counts](#retrieves-pipeline-overviews-with-aggregated-job-status-counts-4)
     + [appliance](#appliance-29)
       - [List the VLANs for an Organization](#list-the-vlans-for-an-organization-2)
-    + [assurance](#assurance-32)
+    + [assurance](#assurance-33)
       - [Provides insights into wireless successful connects experience by network.](#provides-insights-into-wireless-successful-connects-experience-by-network-7)
     + [secureConnect](#secureconnect-2)
       - [Creates an export for a provided timestamp interval.](#creates-an-export-for-a-provided-timestamp-interval-1)
-    + [switch](#switch-27)
+    + [switch](#switch-28)
       - [List the filter lists configured for BGP in the given organization](#list-the-filter-lists-configured-for-bgp-in-the-given-organization-2)
       - [Create or update a filter list, in addition to its associated rules](#create-or-update-a-filter-list-in-addition-to-its-associated-rules-3)
     + [wireless](#wireless-27)
@@ -27171,9 +27902,9 @@ GET _`/organizations/{organizationId}/switch/routing/bgp/routers/deployments`_
     + [linkAggregations](#linkaggregations)
       - [Create a link aggregation group](#create-a-link-aggregation-group)
   * [\[ wireless \]](#-wireless--1)
-    + [airMarshal](#airmarshal-1)
-      - [List Air Marshal scan results from a network](#list-air-marshal-scan-results-from-a-network)
-    + [ssids](#ssids-15)
+    + [airMarshal](#airmarshal-2)
+      - [List Air Marshal scan results from a network](#list-air-marshal-scan-results-from-a-network-1)
+    + [ssids](#ssids-16)
       - [Update the client exclusion status configuration for a given SSID](#update-the-client-exclusion-status-configuration-for-a-given-ssid-1)
  
 Version **v1.70.0-beta.2** _to_ **v1.70.0-beta.3**
@@ -27763,14 +28494,14 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/policies/clientExclusion`_
 ## v1.70.0-beta.2
 
 
-- [Added](#added-22)
+- [Added](#added-23)
   * [\[ appliance \]](#-appliance-)
     + [umbrella](#umbrella-4)
       - [Remove one umbrella policy from your network.](#remove-one-umbrella-policy-from-your-network)
     + [vpn](#vpn-7)
       - [Update the VRF mappings for a source network and hub pair.](#update-the-vrf-mappings-for-a-source-network-and-hub-pair)
   * [\[ campusGateway \]](#-campusgateway-)
-    + [ssids](#ssids-16)
+    + [ssids](#ssids-17)
       - [List the currently configured mDNS settings for the SSID](#list-the-currently-configured-mdns-settings-for-the-ssid-1)
       - [Update the mDNS gateway settings and rules for a SSID and cluster](#update-the-mdns-gateway-settings-and-rules-for-a-ssid-and-cluster-2)
   * [\[ organizations \]](#-organizations-)
@@ -27787,13 +28518,13 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/policies/clientExclusion`_
     + [appliance](#appliance-30)
       - [List L3 interfaces across networks for the organization](#list-l3-interfaces-across-networks-for-the-organization-3)
       - [Return source-to-hub VRF mappings for site-to-site VPN within an organization.](#return-source-to-hub-vrf-mappings-for-site-to-site-vpn-within-an-organization-1)
-    + [assurance](#assurance-33)
-      - [Summarizes wired connection successes and failures by client type.](#summarizes-wired-connection-successes-and-failures-by-client-type-1)
+    + [assurance](#assurance-34)
+      - [Summarizes wired connection successes and failures by client type.](#summarizes-wired-connection-successes-and-failures-by-client-type-2)
       - [Provides root-cause diagnostics for wireless successful connects experience by network.](#provides-root-cause-diagnostics-for-wireless-successful-connects-experience-by-network)
     + [campusGateway](#campusgateway-10)
       - [List all the MCG cluster-network tunnel settings](#list-all-the-mcg-cluster-network-tunnel-settings-1)
       - [Update MCG cluster-network tunnel settings for multiple networks](#update-mcg-cluster-network-tunnel-settings-for-multiple-networks-2)
-    + [devices](#devices-22)
+    + [devices](#devices-23)
       - [List topology interfaces in an organization, including layer 2 and layer 3 metadata when available.](#list-topology-interfaces-in-an-organization-including-layer-2-and-layer-3-metadata-when-available-2)
       - [List layer 2 topology links originating from devices in an organization.](#list-layer-2-topology-links-originating-from-devices-in-an-organization-2)
       - [List topology nodes discovered by LLDP/CDP from devices in an organization, including reported metadata when available.](#list-topology-nodes-discovered-by-lldpcdp-from-devices-in-an-organization-including-reported-metadata-when-available-1)
@@ -27806,7 +28537,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/policies/clientExclusion`_
       - [List existing organization-wide VRFs (Virtual Routing and Forwarding) overviews.](#list-existing-organization-wide-vrfs-virtual-routing-and-forwarding-overviews-2)
     + [sites](#sites-5)
       - [Lists unified site resources for an organization across Meraki networks and Catalyst Center sites](#lists-unified-site-resources-for-an-organization-across-meraki-networks-and-catalyst-center-sites-1)
-- [Changed](#changed-25)
+- [Changed](#changed-26)
   * [\[ appliance \]](#-appliance--1)
     + [sdwan](#sdwan-2)
       - [Update SDWAN internet traffic preferences for an MX network](#update-sdwan-internet-traffic-preferences-for-an-mx-network-2)
@@ -27837,22 +28568,22 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}/policies/clientExclusion`_
       - [Returns port configurations for appliances in a given organization](#returns-port-configurations-for-appliances-in-a-given-organization-7)
       - [Get the SDWAN internet traffic preferences for an MX network](#get-the-sdwan-internet-traffic-preferences-for-an-mx-network-1)
       - [List Umbrella policy IDs applied to MX networks in the organization](#list-umbrella-policy-ids-applied-to-mx-networks-in-the-organization)
-    + [assurance](#assurance-34)
+    + [assurance](#assurance-35)
       - [Return all health alerts for an organization](#return-all-health-alerts-for-an-organization-9)
       - [Return overview of active health alerts for an organization](#return-overview-of-active-health-alerts-for-an-organization-9)
       - [Return a Summary of Alerts grouped by network and severity](#return-a-summary-of-alerts-grouped-by-network-and-severity-9)
       - [Return a Summary of Alerts grouped by type and severity](#return-a-summary-of-alerts-grouped-by-type-and-severity-9)
       - [Returns historical health alert overviews](#returns-historical-health-alert-overviews-9)
-      - [Summarizes wired connection successes and failures by network.](#summarizes-wired-connection-successes-and-failures-by-network-1)
-      - [Summarizes wired connection successes and failures by client OS.](#summarizes-wired-connection-successes-and-failures-by-client-os-1)
-      - [Summarizes wired connection successes and failures by device.](#summarizes-wired-connection-successes-and-failures-by-device-1)
+      - [Summarizes wired connection successes and failures by network.](#summarizes-wired-connection-successes-and-failures-by-network-2)
+      - [Summarizes wired connection successes and failures by client OS.](#summarizes-wired-connection-successes-and-failures-by-client-os-2)
+      - [Summarizes wired connection successes and failures by device.](#summarizes-wired-connection-successes-and-failures-by-device-2)
       - [Time-series of wired connection successes and failures by network.](#time-series-of-wired-connection-successes-and-failures-by-network-2)
       - [Summarizes wireless post connection capacity successes and failures by client OS and driver version.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-client-os-and-driver-version-8)
     + [routing](#routing-7)
       - [List existing organization-wide VRFs (Virtual Routing and Forwarding).](#list-existing-organization-wide-vrfs-virtual-routing-and-forwarding-2)
       - [Add an organization-wide VRF (Virtual Routing and Forwarding)](#add-an-organization-wide-vrf-virtual-routing-and-forwarding-3)
       - [Update an organization-wide VRF (Virtual Routing and Forwarding)](#update-an-organization-wide-vrf-virtual-routing-and-forwarding-4)
-    + [switch](#switch-28)
+    + [switch](#switch-29)
       - [Create a port profile in an organization](#create-a-port-profile-in-an-organization-4)
       - [Get detailed information about a port profile](#get-detailed-information-about-a-port-profile-2)
       - [Update a port profile in an organization](#update-a-port-profile-in-an-organization-3)
@@ -29111,14 +29842,14 @@ PUT _`/networks/{networkId}/wireless/ethernet/ports/profiles/{profileId}`_
 ## v1.70.0-beta.1
 
 
-- [Added](#added-23)
+- [Added](#added-24)
   * [\[ devices \]](#-devices-)
     + [json](#json)
       - [Extraction of the legacy nodes JSON endpoint for a network](#extraction-of-the-legacy-nodes-json-endpoint-for-a-network)
   * [\[ organizations \]](#-organizations-)
-    + [assurance](#assurance-35)
-      - [Summarizes wired connection successes and failures by client OS.](#summarizes-wired-connection-successes-and-failures-by-client-os-2)
-    + [networks](#networks-2)
+    + [assurance](#assurance-36)
+      - [Summarizes wired connection successes and failures by client OS.](#summarizes-wired-connection-successes-and-failures-by-client-os-3)
+    + [networks](#networks-3)
       - [List the network groups in an organization](#list-the-network-groups-in-an-organization-1)
       - [Create a network group](#create-a-network-group)
       - [List the client and status overview information for the network groups in an organization](#list-the-client-and-status-overview-information-for-the-network-groups-in-an-organization)
@@ -29128,7 +29859,7 @@ PUT _`/networks/{networkId}/wireless/ethernet/ports/profiles/{profileId}`_
       - [Remove networks from a network group](#remove-networks-from-a-network-group)
     + [openRoaming](#openroaming)
       - [Delete an open roaming certificate.](#delete-an-open-roaming-certificate)
-- [Changed](#changed-26)
+- [Changed](#changed-27)
   * [\[ firmwareUpgrades \]](#-firmwareupgrades--1)
     + [general](#general-14)
       - [Get firmware upgrade information for a network](#get-firmware-upgrade-information-for-a-network-1)
@@ -29144,12 +29875,12 @@ PUT _`/networks/{networkId}/wireless/ethernet/ports/profiles/{profileId}`_
       - [Retrieves pipeline overviews with aggregated job status counts](#retrieves-pipeline-overviews-with-aggregated-job-status-counts-5)
     + [appliance](#appliance-33)
       - [Returns port configurations for appliances in a given organization](#returns-port-configurations-for-appliances-in-a-given-organization-8)
-    + [assurance](#assurance-36)
-      - [Summarizes wired connection successes and failures by network.](#summarizes-wired-connection-successes-and-failures-by-network-2)
-      - [Summarizes wired connection successes and failures by client.](#summarizes-wired-connection-successes-and-failures-by-client-4)
-      - [Summarizes wired connection successes and failures by device.](#summarizes-wired-connection-successes-and-failures-by-device-2)
+    + [assurance](#assurance-37)
+      - [Summarizes wired connection successes and failures by network.](#summarizes-wired-connection-successes-and-failures-by-network-3)
+      - [Summarizes wired connection successes and failures by client.](#summarizes-wired-connection-successes-and-failures-by-client-5)
+      - [Summarizes wired connection successes and failures by device.](#summarizes-wired-connection-successes-and-failures-by-device-3)
       - [Summarizes wireless post connection capacity successes and failures by client OS and driver version.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-client-os-and-driver-version-9)
-      - [Summarizes wireless coverage successes and failures by client OS.](#summarizes-wireless-coverage-successes-and-failures-by-client-os-6)
+      - [Summarizes wireless coverage successes and failures by client OS.](#summarizes-wireless-coverage-successes-and-failures-by-client-os-7)
       - [Provides insights into wireless coverage experience by network.](#provides-insights-into-wireless-coverage-experience-by-network-6)
       - [Returns organization wireless experience metrics overview grouped by network.](#returns-organization-wireless-experience-metrics-overview-grouped-by-network-1)
       - [Summarizes wireless connection successes and failures by client OS.](#summarizes-wireless-connection-successes-and-failures-by-client-os-15)
@@ -29163,8 +29894,8 @@ PUT _`/networks/{networkId}/wireless/ethernet/ports/profiles/{profileId}`_
     + [bluetooth](#bluetooth-1)
       - [Return the Bluetooth settings for a network. <a href="https://documentation.meraki.com/MR/Bluetooth/Bluetooth_Low_Energy_(BLE)">Bluetooth settings</a> must be enabled on the network.](#return-the-bluetooth-settings-for-a-network-bluetooth-settings-must-be-enabled-on-the-network-1)
       - [Update the Bluetooth settings for a network](#update-the-bluetooth-settings-for-a-network-1)
-    + [ssids](#ssids-17)
-      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-7)
+    + [ssids](#ssids-18)
+      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-8)
  
 Version **v1.70.0-beta.0** _to_ **v1.70.0-beta.1**
 
@@ -29722,7 +30453,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
 ## v1.70.0-beta.0
 
 
-- [Added](#added-24)
+- [Added](#added-25)
   * [\[ campusGateway \]](#-campusgateway-)
     + [clusters](#clusters-1)
       - [Delete a cluster](#delete-a-cluster)
@@ -29732,7 +30463,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
     + [cellular](#cellular-3)
       - [Update the cellular band masks for a device](#update-the-cellular-band-masks-for-a-device)
   * [\[ organizations \]](#-organizations-)
-    + [assurance](#assurance-37)
+    + [assurance](#assurance-38)
       - [Return combined wireless and wired connected client counts over time for a network.](#return-combined-wireless-and-wired-connected-client-counts-over-time-for-a-network-2)
     + [campusGateway](#campusgateway-11)
       - [List the details of a Failover Targets for a Campus Gateway cluster](#list-the-details-of-a-failover-targets-for-a-campus-gateway-cluster)
@@ -29742,9 +30473,9 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
       - [List SSIDs tunneling through Campus Gateway clusters](#list-ssids-tunneling-through-campus-gateway-clusters-1)
       - [List the details of APs tunneling through the Campus Gateway clusters](#list-the-details-of-aps-tunneling-through-the-campus-gateway-clusters-2)
       - [List the count of connections(APs) with tunneling status up and down through the Campus Gateway clusters](#list-the-count-of-connectionsaps-with-tunneling-status-up-and-down-through-the-campus-gateway-clusters-1)
-    + [devices](#devices-23)
+    + [devices](#devices-24)
       - [Assign devices to a Cellular Data Management Profile in batch](#assign-devices-to-a-cellular-data-management-profile-in-batch)
-- [Changed](#changed-27)
+- [Changed](#changed-28)
   * [\[ appliance \]](#-appliance--1)
     + [firewall](#firewall)
       - [Return the firewall settings for this network](#return-the-firewall-settings-for-this-network)
@@ -29756,7 +30487,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
     + [appliance](#appliance-35)
       - [Update configurations for an appliance's specified port](#update-configurations-for-an-appliances-specified-port-19)
     + [cellular](#cellular-4)
-    + [switch](#switch-29)
+    + [switch](#switch-30)
       - [Cycle a set of switch ports on non-Catalyst MS devices](#cycle-a-set-of-switch-ports-on-non-catalyst-ms-devices)
     + [syslog](#syslog)
       - [Updates the syslog servers configuration for a network.](#updates-the-syslog-servers-configuration-for-a-network)
@@ -29768,7 +30499,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
     + [appliance](#appliance-36)
       - [Listing of L3 Interface Configurations across networks for the organization](#listing-of-l3-interface-configurations-across-networks-for-the-organization)
       - [Returns port configurations for appliances in a given organization](#returns-port-configurations-for-appliances-in-a-given-organization-9)
-    + [assurance](#assurance-38)
+    + [assurance](#assurance-39)
       - [Return all health alerts for an organization](#return-all-health-alerts-for-an-organization-10)
       - [Return overview of active health alerts for an organization](#return-overview-of-active-health-alerts-for-an-organization-10)
       - [Return a Summary of Alerts grouped by network and severity](#return-a-summary-of-alerts-grouped-by-network-and-severity-10)
@@ -29778,10 +30509,10 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
       - [Summarizes wireless post connection capacity successes and failures by network.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-network-19)
       - [Summarizes wireless post connection capacity successes and failures by device.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-device-8)
       - [Summarizes wireless post connection capacity successes and failures by ssid.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-ssid-7)
-      - [Summarizes wireless coverage successes and failures by client.](#summarizes-wireless-coverage-successes-and-failures-by-client-4)
-      - [Summarizes wireless coverage successes and failures by device.](#summarizes-wireless-coverage-successes-and-failures-by-device-4)
-      - [Summarizes wireless coverage successes and failures by SSID.](#summarizes-wireless-coverage-successes-and-failures-by-ssid-4)
-    + [devices](#devices-24)
+      - [Summarizes wireless coverage successes and failures by client.](#summarizes-wireless-coverage-successes-and-failures-by-client-5)
+      - [Summarizes wireless coverage successes and failures by device.](#summarizes-wireless-coverage-successes-and-failures-by-device-5)
+      - [Summarizes wireless coverage successes and failures by SSID.](#summarizes-wireless-coverage-successes-and-failures-by-ssid-5)
+    + [devices](#devices-25)
       - [List devices eligible for Cellular Data Management profile assignment in this organization](#list-devices-eligible-for-cellular-data-management-profile-assignment-in-this-organization-1)
       - [Add a cellular data management profile to this organization](#add-a-cellular-data-management-profile-to-this-organization-1)
       - [List Cellular Data Management Profile assignments in this organization](#list-cellular-data-management-profile-assignments-in-this-organization-1)
@@ -29791,7 +30522,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
       - [List historical cellular data usage grouped by device and interval in this organization](#list-historical-cellular-data-usage-grouped-by-device-and-interval-in-this-organization)
       - [Returns syslog servers configured for the networks within an organization.](#returns-syslog-servers-configured-for-the-networks-within-an-organization)
       - [Returns roles that can be assigned to a syslog server for a given network.](#returns-roles-that-can-be-assigned-to-a-syslog-server-for-a-given-network)
-    + [networks](#networks-3)
+    + [networks](#networks-4)
       - [List the networks that the user has privileges on in an organization](#list-the-networks-that-the-user-has-privileges-on-in-an-organization)
       - [Create a network](#create-a-network)
       - [Combine multiple networks into a single network](#combine-multiple-networks-into-a-single-network)
@@ -30886,7 +31617,7 @@ POST _`/networks/{networkId}/unbind`_
 ## v1.69.0-beta.4
 
 
-- [Added](#added-25)
+- [Added](#added-26)
   * [\[ devices \]](#-devices-)
     + [appliance](#appliance-37)
       - [Update configurations for an appliance's specified port](#update-configurations-for-an-appliances-specified-port-20)
@@ -30899,10 +31630,10 @@ POST _`/networks/{networkId}/unbind`_
     + [appliance](#appliance-38)
       - [Return the VRF setting for an organization.](#return-the-vrf-setting-for-an-organization)
       - [Update the VRF setting for an organization.](#update-the-vrf-setting-for-an-organization)
-    + [assurance](#assurance-39)
-      - [Summarizes wired connection successes and failures by client.](#summarizes-wired-connection-successes-and-failures-by-client-5)
-      - [Summarizes wired connection successes and failures by device.](#summarizes-wired-connection-successes-and-failures-by-device-3)
-- [Changed](#changed-28)
+    + [assurance](#assurance-40)
+      - [Summarizes wired connection successes and failures by client.](#summarizes-wired-connection-successes-and-failures-by-client-6)
+      - [Summarizes wired connection successes and failures by device.](#summarizes-wired-connection-successes-and-failures-by-device-4)
+- [Changed](#changed-29)
   * [\[ appliance \]](#-appliance--1)
     + [firewall](#firewall-1)
       - [List the MX L7 firewall rules for an MX network](#list-the-mx-l7-firewall-rules-for-an-mx-network)
@@ -30937,9 +31668,9 @@ POST _`/networks/{networkId}/unbind`_
     + [appliance](#appliance-40)
       - [Returns port configurations for appliances in a given organization](#returns-port-configurations-for-appliances-in-a-given-organization-10)
       - [List the VLANs for an Organization](#list-the-vlans-for-an-organization-3)
-    + [assurance](#assurance-40)
-      - [Summarizes wired connection successes and failures by network.](#summarizes-wired-connection-successes-and-failures-by-network-3)
-    + [devices](#devices-25)
+    + [assurance](#assurance-41)
+      - [Summarizes wired connection successes and failures by network.](#summarizes-wired-connection-successes-and-failures-by-network-4)
+    + [devices](#devices-26)
       - [List cellular data management profiles in this organization](#list-cellular-data-management-profiles-in-this-organization-2)
       - [List the latest cellular geolocation telemetry for devices in an organization](#list-the-latest-cellular-geolocation-telemetry-for-devices-in-an-organization-1)
     + [iam](#iam-7)
@@ -31565,17 +32296,17 @@ GET _`/organizations/{organizationId}/webhooks/logs`_
 ## v1.69.0-beta.3
 
 
-- [Added](#added-26)
+- [Added](#added-27)
   * [\[ organizations \]](#-organizations-)
-    + [assurance](#assurance-41)
+    + [assurance](#assurance-42)
       - [Returns count of impacted wireless devices per network on a given organization and time range.](#returns-count-of-impacted-wireless-devices-per-network-on-a-given-organization-and-time-range)
-      - [Summarizes wired connection successes and failures by network.](#summarizes-wired-connection-successes-and-failures-by-network-4)
+      - [Summarizes wired connection successes and failures by network.](#summarizes-wired-connection-successes-and-failures-by-network-5)
       - [Time-series of wired connection successes and failures by network.](#time-series-of-wired-connection-successes-and-failures-by-network-3)
     + [campusGateway](#campusgateway-12)
       - [Returns client usage details for campus gateway clusters within an organization.](#returns-client-usage-details-for-campus-gateway-clusters-within-an-organization)
-    + [devices](#devices-26)
+    + [devices](#devices-27)
       - [Bulk update the attributes related to positions for provided devices](#bulk-update-the-attributes-related-to-positions-for-provided-devices)
-      - [Returns details about software updates for networks within an organization.](#returns-details-about-software-updates-for-networks-within-an-organization-5)
+      - [Returns details about software updates for networks within an organization.](#returns-details-about-software-updates-for-networks-within-an-organization-6)
     + [iam](#iam-8)
       - [List the authenticated caller admin's permissions for an organization](#list-the-authenticated-caller-admins-permissions-for-an-organization-1)
     + [sites](#sites-6)
@@ -31599,7 +32330,7 @@ GET _`/organizations/{organizationId}/webhooks/logs`_
       - [Create a new building](#create-a-new-building-4)
       - [Delete a building](#delete-a-building-1)
       - [Update a building](#update-a-building-2)
-- [Changed](#changed-29)
+- [Changed](#changed-30)
   * [\[ appliance \]](#-appliance--1)
     + [firewall](#firewall-2)
       - [Return the L3 firewall rules for an MX network](#return-the-l3-firewall-rules-for-an-mx-network)
@@ -31623,7 +32354,7 @@ GET _`/organizations/{organizationId}/webhooks/logs`_
       - [Update the uplink settings for a secure router or security appliance](#update-the-uplink-settings-for-a-secure-router-or-security-appliance-3)
     + [liveTools](#livetools-15)
       - [Return an OSPF neighbors live tool job.](#return-an-ospf-neighbors-live-tool-job)
-    + [switch](#switch-30)
+    + [switch](#switch-31)
       - [List layer 3 interfaces for a switch](#list-layer-3-interfaces-for-a-switch-3)
       - [Create a layer 3 interface for a switch](#create-a-layer-3-interface-for-a-switch-4)
       - [Return a layer 3 interface for a switch](#return-a-layer-3-interface-for-a-switch-3)
@@ -31641,7 +32372,7 @@ GET _`/organizations/{organizationId}/webhooks/logs`_
   * [\[ organizations \]](#-organizations--1)
     + [appliance](#appliance-42)
       - [Returns port configurations for appliances in a given organization](#returns-port-configurations-for-appliances-in-a-given-organization-11)
-    + [assurance](#assurance-42)
+    + [assurance](#assurance-43)
       - [Given a client, return current topology](#given-a-client-return-current-topology)
       - [Returns the top wireless service-level insights for the specified time window, including each network and the impacted client count per metric.](#returns-the-top-wireless-service-level-insights-for-the-specified-time-window-including-each-network-and-the-impacted-client-count-per-metric)
       - [Summarizes wireless connection successes and failures by client.](#summarizes-wireless-connection-successes-and-failures-by-client-4)
@@ -31670,10 +32401,10 @@ GET _`/organizations/{organizationId}/webhooks/logs`_
     + [clients](#clients-2)
       - [Fetch the health scores for all clients on this network](#fetch-the-health-scores-for-all-clients-on-this-network-1)
       - [Return counts of distinct wireless clients connecting to a network over time](#return-counts-of-distinct-wireless-clients-connecting-to-a-network-over-time)
-    + [ssids](#ssids-18)
-      - [List the MR SSIDs in a network](#list-the-mr-ssids-in-a-network-6)
-      - [Return a single MR SSID](#return-a-single-mr-ssid-6)
-      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-8)
+    + [ssids](#ssids-19)
+      - [List the MR SSIDs in a network](#list-the-mr-ssids-in-a-network-7)
+      - [Return a single MR SSID](#return-a-single-mr-ssid-7)
+      - [Update the attributes of an MR SSID](#update-the-attributes-of-an-mr-ssid-9)
  
 Version **v1.69.0-beta.2** _to_ **v1.69.0-beta.3**
 
@@ -32916,11 +33647,11 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
 ## v1.69.0-beta.2
 
 
-- [Added](#added-27)
+- [Added](#added-28)
   * [\[ organizations \]](#-organizations-)
     + [api](#api-12)
       - [List pipeline IDs for the organization, with optional status and timespan filtering](#list-pipeline-ids-for-the-organization-with-optional-status-and-timespan-filtering-1)
-    + [assurance](#assurance-43)
+    + [assurance](#assurance-44)
       - [Summarizes wireless post connection capacity successes and failures by network.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-network-20)
       - [Summarizes wireless post connection capacity successes and failures by band.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-band-8)
       - [Summarizes wireless post connection capacity successes and failures by network.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-network-21)
@@ -32930,7 +33661,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
       - [Time-series of wireless post connection capacity successes and failures by network.](#time-series-of-wireless-post-connection-capacity-successes-and-failures-by-network-2)
       - [Summarizes wireless post connection capacity successes and failures by ssid.](#summarizes-wireless-post-connection-capacity-successes-and-failures-by-ssid-8)
       - [Provides insights into wireless capacity experience by network.](#provides-insights-into-wireless-capacity-experience-by-network-6)
-    + [devices](#devices-27)
+    + [devices](#devices-28)
       - [Provides devices that are available to be assigned to a given Cellular Data Management Profile](#provides-devices-that-are-available-to-be-assigned-to-a-given-cellular-data-management-profile)
       - [Listing of Cellular Data Management Profiles for the organization.](#listing-of-cellular-data-management-profiles-for-the-organization)
       - [Add a Cellular Data Management Profile to the organization.](#add-a-cellular-data-management-profile-to-the-organization)
@@ -32953,7 +33684,7 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
       - [Update an existing client group for the organization with bulk member operations](#update-an-existing-client-group-for-the-organization-with-bulk-member-operations-1)
       - [Get overview data for all known clients for the organization](#get-overview-data-for-all-known-clients-for-the-organization-1)
       - [Update an existing client for the organization](#update-an-existing-client-for-the-organization-2)
-- [Changed](#changed-30)
+- [Changed](#changed-31)
   * [\[ appliance \]](#-appliance--1)
     + [firewall](#firewall-3)
       - [Return the cellular firewall rules for an MX network](#return-the-cellular-firewall-rules-for-an-mx-network)
@@ -32976,27 +33707,27 @@ PUT _`/networks/{networkId}/wireless/ssids/{number}`_
       - [Returns an overview of uplink statuses](#returns-an-overview-of-uplink-statuses)
       - [Return the third party VPN peers for an organization](#return-the-third-party-vpn-peers-for-an-organization-4)
       - [Update the third party VPN peers for an organization](#update-the-third-party-vpn-peers-for-an-organization-4)
-    + [assurance](#assurance-44)
+    + [assurance](#assurance-45)
       - [Return all health alerts for an organization](#return-all-health-alerts-for-an-organization-11)
       - [Return overview of active health alerts for an organization](#return-overview-of-active-health-alerts-for-an-organization-11)
       - [Return a Summary of Alerts grouped by type and severity](#return-a-summary-of-alerts-grouped-by-type-and-severity-11)
       - [Return a singular Health Alert by its id](#return-a-singular-health-alert-by-its-id)
       - [Given a client, return current topology](#given-a-client-return-current-topology-1)
-      - [Summarizes wireless coverage successes and failures by client.](#summarizes-wireless-coverage-successes-and-failures-by-client-5)
+      - [Summarizes wireless coverage successes and failures by client.](#summarizes-wireless-coverage-successes-and-failures-by-client-6)
       - [Provides insights into wireless coverage experience by network.](#provides-insights-into-wireless-coverage-experience-by-network-7)
       - [Summarizes wireless connection successes and failures by client.](#summarizes-wireless-connection-successes-and-failures-by-client-5)
       - [Provides insights into wireless successful connects experience by network.](#provides-insights-into-wireless-successful-connects-experience-by-network-8)
       - [Summarizes wireless time to connect metrics by client.](#summarizes-wireless-time-to-connect-metrics-by-client-6)
       - [Provides insights into wireless time to connect experience by network.](#provides-insights-into-wireless-time-to-connect-experience-by-network-8)
       - [Return workflows filtered by organization ID, network ID, type, and category](#return-workflows-filtered-by-organization-id-network-id-type-and-category)
-    + [devices](#devices-28)
+    + [devices](#devices-29)
       - [Enqueues a task for a specific packet capture](#enqueues-a-task-for-a-specific-packet-capture)
       - [Retrieves packet capture analysis result for a specific packet capture task.](#retrieves-packet-capture-analysis-result-for-a-specific-packet-capture-task-1)
     + [inventory](#inventory-7)
       - [Return the device inventory for an organization](#return-the-device-inventory-for-an-organization-2)
       - [Return a single device from the inventory of an organization](#return-a-single-device-from-the-inventory-of-an-organization-2)
       - [Preview the results and status of an order claim by the secure order id](#preview-the-results-and-status-of-an-order-claim-by-the-secure-order-id-2)
-    + [switch](#switch-31)
+    + [switch](#switch-32)
       - [List the port profiles in an organization](#list-the-port-profiles-in-an-organization)
       - [List the port profiles in an organization](#list-the-port-profiles-in-an-organization-1)
       - [Returns Spanning Tree configuration settings](#returns-spanning-tree-configuration-settings)
@@ -34229,9 +34960,9 @@ GET _`/networks/{networkId}/trafficShaping/applicationCategories`_
 ## v1.69.0-beta.1
 
 
-- [Added](#added-28)
+- [Added](#added-29)
   * [\[ appliance \]](#-appliance-)
-    + [devices](#devices-29)
+    + [devices](#devices-30)
       - [Update MX warm spare settings](#update-mx-warm-spare-settings-2)
       - [Swap MX primary and warm spare appliances](#swap-mx-primary-and-warm-spare-appliances-2)
   * [\[ devices \]](#-devices-)
@@ -34243,18 +34974,18 @@ GET _`/networks/{networkId}/trafficShaping/applicationCategories`_
       - [Return MX warm spare settings](#return-mx-warm-spare-settings-2)
     + [wireless](#wireless-31)
       - [Get sticky client events within the specified timespan.](#get-sticky-client-events-within-the-specified-timespan)
-- [Changed](#changed-31)
+- [Changed](#changed-32)
   * [\[ appliance \]](#-appliance--1)
     + [contentFiltering](#contentfiltering)
       - [List all available content filtering categories for an MX network](#list-all-available-content-filtering-categories-for-an-mx-network)
     + [umbrella](#umbrella-6)
       - [Remove one umbrella policy from your network.](#remove-one-umbrella-policy-from-your-network-1)
   * [\[ organizations \]](#-organizations--1)
-    + [assurance](#assurance-45)
+    + [assurance](#assurance-46)
       - [Return a Summary of Alerts grouped by type and severity](#return-a-summary-of-alerts-grouped-by-type-and-severity-12)
       - [Returns counts of online, offline, and recovered devices by product type, along with offline intervals for impacted devices in the organization.](#returns-counts-of-online-offline-and-recovered-devices-by-product-type-along-with-offline-intervals-for-impacted-devices-in-the-organization)
       - [Returns organization wireless experience metrics overview grouped by network.](#returns-organization-wireless-experience-metrics-overview-grouped-by-network-2)
-    + [switch](#switch-32)
+    + [switch](#switch-33)
       - [Create a port profile in an organization](#create-a-port-profile-in-an-organization-5)
       - [Get detailed information about a port profile](#get-detailed-information-about-a-port-profile-3)
       - [Update a port profile in an organization](#update-a-port-profile-in-an-organization-4)
@@ -34786,7 +35517,7 @@ PUT _`/networks/{networkId}/switch/settings`_
 
 
 
- - [Added](#added-29)
+ - [Added](#added-30)
   * [\[ wirelessController \]](#-wirelesscontroller-)
     + [regulatoryDomain](#regulatorydomain)
       - [Generate the regulatory domain package](#generate-the-regulatory-domain-package)
@@ -34961,7 +35692,7 @@ PUT _`/networks/{networkId}/switch/settings`_
       - [Return the specified video wall.](#return-the-specified-video-wall-1)
       - [Returns video wall link to the specified video wall id](#returns-video-wall-link-to-the-specified-video-wall-id)
       - [Returns video wall link to the specified video wall id. If a timestamp is supplied, it links to that timestamp.](#returns-video-wall-link-to-the-specified-video-wall-id-if-a-timestamp-is-supplied-it-links-to-that-timestamp)
-    + [devices](#devices-30)
+    + [devices](#devices-31)
       - [Lists all the capabilities of cameras in this organization](#lists-all-the-capabilities-of-cameras-in-this-organization)
       - [Lists all the capabilities of cameras in this organization](#lists-all-the-capabilities-of-cameras-in-this-organization-1)
   * [\[ devices \]](#-devices-)
@@ -35192,7 +35923,7 @@ PUT _`/networks/{networkId}/switch/settings`_
     + [snmp](#snmp-2)
       - [Retrieve the SNMP trap configuration for the networks in an organization](#retrieve-the-snmp-trap-configuration-for-the-networks-in-an-organization)
       - [Retrieve the SNMP trap configuration for the networks in an organization](#retrieve-the-snmp-trap-configuration-for-the-networks-in-an-organization-1)
-    + [devices](#devices-31)
+    + [devices](#devices-32)
       - [Returns counts of online, offline, and recovered devices by product type, along with offline intervals for impacted devices in the organization.](#returns-counts-of-online-offline-and-recovered-devices-by-product-type-along-with-offline-intervals-for-impacted-devices-in-the-organization-1)
       - [Returns counts of online, offline, and recovered devices by product type, along with offline intervals for impacted devices in the organization.](#returns-counts-of-online-offline-and-recovered-devices-by-product-type-along-with-offline-intervals-for-impacted-devices-in-the-organization-1)
       - [Returns the history of device boots in reverse chronological order (most recent first)](#returns-the-history-of-device-boots-in-reverse-chronological-order-most-recent-first)
@@ -35238,7 +35969,7 @@ PUT _`/networks/{networkId}/switch/settings`_
       - [Return list of scanning API receivers](#return-list-of-scanning-api-receivers)
       - [Return list of scanning API receivers](#return-list-of-scanning-api-receivers-1)
       - [Set the list of scanning API receivers. Old receivers will be removed](#set-the-list-of-scanning-api-receivers-old-receivers-will-be-removed)
-    + [devices](#devices-32)
+    + [devices](#devices-33)
       - [Updates the syslog servers configuration for a network.](#updates-the-syslog-servers-configuration-for-a-network-1)
       - [Updates the syslog servers configuration for a network.](#updates-the-syslog-servers-configuration-for-a-network-1)
   * [\[ wireless \]](#-wireless-)
@@ -35291,7 +36022,7 @@ PUT _`/networks/{networkId}/switch/settings`_
     + [healthScores](#healthscores)
       - [Fetch the health scores for a given AP on this network](#fetch-the-health-scores-for-a-given-ap-on-this-network-1)
       - [Fetch the health scores for a given AP on this network](#fetch-the-health-scores-for-a-given-ap-on-this-network-1)
-    + [devices](#devices-33)
+    + [devices](#devices-34)
       - [Fetch the health scores of all APs on this network](#fetch-the-health-scores-of-all-aps-on-this-network-1)
       - [Fetch the health scores of all APs on this network](#fetch-the-health-scores-of-all-aps-on-this-network-1)
       - [List the most recent AP accelerometer status information for wireless devices that support it.](#list-the-most-recent-ap-accelerometer-status-information-for-wireless-devices-that-support-it)
@@ -35337,7 +36068,7 @@ PUT _`/networks/{networkId}/switch/settings`_
       - [Returns failed wireless client connections for this organization by device](#returns-failed-wireless-client-connections-for-this-organization-by-device-1)
       - [Show the by-network client information for the organization in the given interval](#show-the-by-network-client-information-for-the-organization-in-the-given-interval-1)
       - [Show the by-network client information for the organization in the given interval. This includes average SNR](#show-the-by-network-client-information-for-the-organization-in-the-given-interval-this-includes-average-snr)
-    + [ssids](#ssids-19)
+    + [ssids](#ssids-20)
       - [Update the client exclusion status configuration for a given SSID](#update-the-client-exclusion-status-configuration-for-a-given-ssid-2)
       - [Update the client exclusion status configuration for a given SSID](#update-the-client-exclusion-status-configuration-for-a-given-ssid-1)
       - [Set the static client exclusion list for the given SSID](#set-the-static-client-exclusion-list-for-the-given-ssid)
@@ -35375,7 +36106,7 @@ PUT _`/networks/{networkId}/switch/settings`_
       - [Return RA Guard settings](#return-ra-guard-settings)
       - [Return RA Guard settings. Blocked servers are applied when default policy is allowed, and vice versa for allowed servers and blocked default policy.](#return-ra-guard-settings-blocked-servers-are-applied-when-default-policy-is-allowed-and-vice-versa-for-allowed-servers-and-blocked-default-policy)
       - [Update RA Guard settings](#update-ra-guard-settings)
-    + [devices](#devices-34)
+    + [devices](#devices-35)
       - [Return a historical record of packet transmission and loss, broken down by protocol, for insight into switch device health.](#return-a-historical-record-of-packet-transmission-and-loss-broken-down-by-protocol-for-insight-into-switch-device-health)
       - [Return a historical record of packet transmission and loss, broken down by protocol, for insight into switch device health.](#return-a-historical-record-of-packet-transmission-and-loss-broken-down-by-protocol-for-insight-into-switch-device-health-1)
     + [clients](#clients-6)
@@ -35537,7 +36268,7 @@ PUT _`/networks/{networkId}/switch/settings`_
       - [Update wired L3 interface configuration](#update-wired-l3-interface-configuration-1)
       - [Update wired L3 interface configuration](#update-wired-l3-interface-configuration-1)
       - [Delete wired L3 interface configuration](#delete-wired-l3-interface-configuration)
-    + [devices](#devices-35)
+    + [devices](#devices-36)
       - [Listing of L3 Interface Configurations across networks for the organization](#listing-of-l3-interface-configurations-across-networks-for-the-organization-1)
       - [Listing of L3 Interface Configurations across networks for the organization](#listing-of-l3-interface-configurations-across-networks-for-the-organization-1)
       - [Returns port configurations for appliances in a given organization](#returns-port-configurations-for-appliances-in-a-given-organization-12)
@@ -35561,7 +36292,7 @@ PUT _`/networks/{networkId}/switch/settings`_
       - [Update uplink NAT settings of the specified network](#update-uplink-nat-settings-of-the-specified-network-1)
       - [Fetch uplink NAT settings of each network in the organization](#fetch-uplink-nat-settings-of-each-network-in-the-organization-1)
       - [Fetch uplink NAT settings of each network in the organization](#fetch-uplink-nat-settings-of-each-network-in-the-organization-1)
-- [Changed](#changed-32)
+- [Changed](#changed-33)
   * [\[ insight \]](#-insight--1)
     + [applications](#applications-1)
       - [Add an Insight tracked application](#add-an-insight-tracked-application)
@@ -35576,9 +36307,9 @@ PUT _`/networks/{networkId}/switch/settings`_
       - [List the client and status overview information for the networks in an organization](#list-the-client-and-status-overview-information-for-the-networks-in-an-organization-1)
       - [Return metrics for organization's top 10 ssids by data usage over given time range](#return-metrics-for-organizations-top-10-ssids-by-data-usage-over-given-time-range)
       - [Return metrics for organization's top 10 switches by energy usage over given time range](#return-metrics-for-organizations-top-10-switches-by-energy-usage-over-given-time-range)
-    + [networks](#networks-4)
+    + [networks](#networks-5)
       - [Create a network](#create-a-network-1)
-    + [devices](#devices-36)
+    + [devices](#devices-37)
       - [List the availability history information for devices in an organization.](#list-the-availability-history-information-for-devices-in-an-organization)
       - [List the status of every Meraki device in the organization](#list-the-status-of-every-meraki-device-in-the-organization)
     + [clients](#clients-7)
@@ -35591,7 +36322,7 @@ PUT _`/networks/{networkId}/switch/settings`_
       - [Get firmware upgrade information for a network](#get-firmware-upgrade-information-for-a-network-2)
       - [Update firmware upgrade information for a network](#update-firmware-upgrade-information-for-a-network-4)
   * [\[ wireless \]](#-wireless--1)
-    + [ssids](#ssids-20)
+    + [ssids](#ssids-21)
       - [Display the splash page settings for the given SSID](#display-the-splash-page-settings-for-the-given-ssid)
       - [Modify the splash page settings for the given SSID](#modify-the-splash-page-settings-for-the-given-ssid-1)
     + [rfProfiles](#rfprofiles-6)
@@ -35649,7 +36380,7 @@ PUT _`/networks/{networkId}/switch/settings`_
     + [trafficShaping](#trafficshaping-6)
       - [Display VPN exclusion rules for MX networks.](#display-vpn-exclusion-rules-for-mx-networks)
       - [Update VPN exclusion rules for an MX network.](#update-vpn-exclusion-rules-for-an-mx-network-1)
-- [Changed](#changed-33)
+- [Changed](#changed-34)
   * [\[ appliance \]](#-appliance--2)
     + [trafficShaping](#trafficshaping-7)
       - [Display VPN exclusion rules for MX networks.](#display-vpn-exclusion-rules-for-mx-networks-1)
